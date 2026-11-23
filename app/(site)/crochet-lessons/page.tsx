@@ -16,15 +16,15 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const PRIVATE_KIT_ITEMS = [
-  { name: "MelCrochet printed beginner guide", price: 150 },
-  { name: "Crochet hook set (8 hooks)", price: 130 },
-  { name: "Acrylic yarn (2 balls)", price: 70 },
-  { name: "Stitch markers (10)", price: 10 },
-  { name: "Small scissors (1 pair)", price: 25 },
-  { name: "Tapestry needles (2)", price: 15 },
-  { name: "Storage pouch (1)", price: 85 },
+  "MelCrochet printed beginner guide",
+  "Crochet hook set (8 hooks)",
+  "Acrylic yarn (2 balls)",
+  "Stitch markers (10)",
+  "Small scissors (1 pair)",
+  "Tapestry needles (2)",
+  "Storage pouch (1)",
 ];
-const PRIVATE_KIT_PRICE = PRIVATE_KIT_ITEMS.reduce((total, item) => total + item.price, 0);
+const PRIVATE_KIT_PRICE = 485;
 const PRIVATE_LESSON_PRICE = 200;
 
 const HOME_VISIT_FEES = [
@@ -148,14 +148,11 @@ export default function CrochetLessonsPage() {
                   {lesson.kitItems ? (
                     <details className="mt-2 text-sm">
                       <summary className="min-h-11 cursor-pointer py-3 underline underline-offset-4">What’s in the private lesson kit?</summary>
-                      <dl className="divide-y divide-ink/15">
+                      <ul className="list-disc space-y-2 pl-5">
                         {lesson.kitItems.map((item) => (
-                          <div key={item.name} className="flex justify-between gap-3 py-2">
-                            <dt>{item.name}</dt>
-                            <dd className="shrink-0">R{item.price}</dd>
-                          </div>
+                          <li key={item}>{item}</li>
                         ))}
-                      </dl>
+                      </ul>
                     </details>
                   ) : (
                     <p className={`mt-1 text-sm leading-relaxed ${lesson.recommended ? "text-cream/80" : "text-ink/75"}`}>{lesson.kitContents ?? KIT_CONTENTS_ON_REQUEST}</p>
