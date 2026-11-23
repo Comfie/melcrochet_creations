@@ -208,12 +208,18 @@ export default function CrochetLessonsPage() {
       <section aria-labelledby="kit-title" className="bg-brown py-20 text-cream sm:py-28">
         <div className="shell grid gap-14 lg:grid-cols-2 lg:gap-24">
           <div>
-            <p className="label text-gold">Start with the essentials</p>
-            <h2 id="kit-title" className="mt-6 text-display">Your first toolkit for a new favourite craft.</h2>
-            <p className="mt-6 max-w-lg leading-relaxed text-cream/80">Kits vary by lesson. The private lesson kit is listed with its price above. Other kits can include the supplies below, and Melissa will confirm the exact contents for your lesson.</p>
+            <h2 id="kit-title" className="text-display">Private lesson kit</h2>
+            <p className="mt-6 max-w-lg leading-relaxed text-cream/80">Add this kit to your private lesson if you’d like supplies to practise with at home.</p>
             <ul className="mt-8 space-y-4">
-              {["1 × yarn (100g)", "1 × crochet hook in a suitable size", "Small scissors", "Stitch markers", "Project notebook with a basic stitch guide"].map((item) => <li key={item} className="flex gap-3"><Check className="h-5 w-5 shrink-0 text-gold" aria-hidden="true" /><span>{item}</span></li>)}
+              {PRIVATE_KIT_ITEMS.map((item) => (
+                <li key={item} className="flex gap-3">
+                  <Check className="h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
             </ul>
+            <p className="mt-6 max-w-lg text-sm leading-relaxed text-cream/75">Kits for other lessons vary. Check your lesson card for details.</p>
+            <TextLink href="#lesson-options" className="mt-3 text-gold">See lesson options</TextLink>
           </div>
           <div className="flex flex-col justify-center border-t border-cream/20 pt-10 lg:border-l lg:border-t-0 lg:pl-14 lg:pt-0">
             <MapPin className="h-8 w-8 text-gold" strokeWidth={1.5} aria-hidden="true" />
