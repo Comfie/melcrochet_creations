@@ -15,18 +15,50 @@ export const metadata: Metadata = pageMetadata({
   images: [{ url: LESSON_PHOTOS.students.url, width: 4160, height: 2340, alt: LESSON_PHOTOS.students.alt }],
 });
 
-const LESSONS = [
-  { name: "Beginner", format: "1 session", description: "Start with the essentials: slip knot, chain and single crochet. A gentle introduction if you’ve never picked up a hook.", price: 100, kit: 180, unit: "per person", includes: "Yarn, hook and notebook", recommended: false },
-  { name: "Beginner package", format: "3 sessions", description: "Build your confidence and work towards a small project, such as a beanie or coaster.", price: 280, kit: 420, unit: "per person · full package", includes: "Yarn, hook and accessories", recommended: true },
-  { name: "Intermediate", format: "4 sessions", description: "Ready for your next challenge? Learn to make bags, hats or blankets, with different patterns available.", price: 450, kit: 650, unit: "per person · full package", includes: "Yarn, hook and accessories", recommended: false },
-  { name: "Project-based", format: "Advanced", description: "Bring a bigger idea to life: blankets, garments, baskets, party dresses and more. Custom options available.", price: 250, kit: 400, unit: "per session", includes: "Yarn, hook and accessories", recommended: false },
-  { name: "Private lessons", format: "One-to-one", description: "Personal support for the stitches or project you want to focus on, with a flexible schedule.", price: 200, kit: 350, unit: "per hour", includes: "Yarn, hook and accessories", recommended: false },
+const PRIVATE_KIT_ITEMS = [
+  { name: "MelCrochet printed beginner guide", price: 150 },
+  { name: "Crochet hook set (8 hooks)", price: 130 },
+  { name: "Acrylic yarn (2 balls)", price: 70 },
+  { name: "Stitch markers (10)", price: 10 },
+  { name: "Small scissors (1 pair)", price: 25 },
+  { name: "Tapestry needles (2)", price: 15 },
+  { name: "Storage pouch (1)", price: 85 },
 ];
+const PRIVATE_KIT_PRICE = PRIVATE_KIT_ITEMS.reduce((total, item) => total + item.price, 0);
+const PRIVATE_LESSON_PRICE = 200;
+
+const HOME_VISIT_FEES = [
+  { distance: "Up to 15 km", fee: "R100" },
+  { distance: "Over 15 km up to 25 km", fee: "R150" },
+  { distance: "Over 25 km up to 35 km", fee: "R200" },
+  { distance: "Over 35 km", fee: "Quote required" },
+];
+
+const LESSONS = [
+  { name: "Beginner", format: "1 session", description: "Start with the essentials: slip knot, chain and single crochet. A gentle introduction if you’ve never picked up a hook.", price: 100, kit: 180, unit: "per person", kitContents: "Yarn, a crochet hook and a notebook.", recommended: false },
+  { name: "Beginner package", format: "3 sessions", description: "Build your confidence and work towards a small project, such as a beanie or coaster.", price: 280, kit: 420, unit: "per person · full package", recommended: true },
+  { name: "Intermediate", format: "4 sessions", description: "Ready for your next challenge? Learn to make bags, hats or blankets, with different patterns available.", price: 450, kit: 650, unit: "per person · full package", recommended: false },
+  { name: "Project-based", format: "Advanced", description: "Bring a bigger idea to life: blankets, garments, baskets, party dresses and more. Custom options available.", price: 250, kit: 400, unit: "per session", recommended: false },
+  {
+    name: "Private lessons",
+    format: "One-to-one",
+    description: "Personal support for the stitches or project you want to focus on, with a flexible schedule.",
+    price: PRIVATE_LESSON_PRICE,
+    kit: PRIVATE_LESSON_PRICE + PRIVATE_KIT_PRICE,
+    unit: "per hour",
+    kitOfferUnit: "for one hour and one kit",
+    kitItems: PRIVATE_KIT_ITEMS,
+    recommended: false,
+    homeVisits: true,
+  },
+];
+const KIT_CONTENTS_ON_REQUEST = "Yarn, a crochet hook and accessories. Melissa will confirm the yarn quantity and accessories for this kit.";
 const enquiry = buildWhatsAppLink("Hi MelCrochet! I'd love to join your crochet lessons in Northwold. Could you help me choose a class and share the available times?");
 const FAQS = [
   { question: "Can I join if I’ve never crocheted before?", answer: "Yes. The beginner session starts with slip knots, chains and single crochet. All ages are welcome, and the lessons are beginner friendly and supportive." },
   { question: "Do I need to bring my own supplies?", answer: "You can choose the price without a kit if you have your own supplies, or book with a starter kit. Let Melissa know which lesson you’re interested in so she can confirm what to bring." },
-  { question: "Where and when are the lessons?", answer: "Lessons take place at Graceland One, Northwold, Johannesburg. Each session is 1 hour, and class times are flexible. Message Melissa to confirm available dates and arrival details before booking." },
+  { question: "Where and when are the lessons?", answer: "Lessons are held at Graceland One, Northwold, Johannesburg. Private lessons at your home are available by arrangement. Each session is 1 hour, and class times are flexible. Message Melissa to confirm availability and booking details." },
+  { question: "Can I book a private crochet lesson at home?", answer: "Yes, subject to availability. A call-out fee applies to each home visit. Send Melissa your suburb on WhatsApp so she can check availability and confirm the distance band and full price before you book." },
   { question: "Can I book for a group?", answer: "Yes. Group classes are available for 3–6 people, with special rates for groups, churches, community organisations and events. Send your group size and preferred dates for a quote." },
 ];
 
@@ -100,12 +132,50 @@ export default function CrochetLessonsPage() {
                 <p className={`mb-8 mt-4 text-sm leading-relaxed ${lesson.recommended ? "text-cream/80" : "text-ink/75"}`}>{lesson.description}</p>
                 <div className={`mt-auto border-t pt-6 ${lesson.recommended ? "border-cream/20" : "border-ink/15"}`}>
                   <dl className="grid grid-cols-2 gap-4">
-                    <div><dt className="text-sm">Without kit</dt><dd className="mt-2 font-display text-4xl">R{lesson.price}</dd></div>
-                    <div><dt className="text-sm">With starter kit</dt><dd className="mt-2 font-display text-4xl">R{lesson.kit}</dd></div>
+                    <div>
+                      <dt className="text-sm">Lesson only</dt>
+                      <dd className="mt-2 font-display text-4xl">R{lesson.price}</dd>
+                      {lesson.kitOfferUnit && <dd className="mt-2 text-sm">{lesson.unit}</dd>}
+                    </div>
+                    <div>
+                      <dt className="text-sm">Lesson + kit</dt>
+                      <dd className="mt-2 font-display text-4xl">R{lesson.kit}</dd>
+                      {lesson.kitOfferUnit && <dd className="mt-2 text-sm">{lesson.kitOfferUnit}</dd>}
+                    </div>
                   </dl>
-                  <p className="mt-3 text-sm">{lesson.unit}</p>
-                  <p className={`mt-2 text-xs leading-relaxed ${lesson.recommended ? "text-cream/75" : "text-ink/70"}`}>Kit price includes: {lesson.includes.toLowerCase()}.</p>
-                  <ButtonLink href={buildWhatsAppLink(`Hi MelCrochet! I'm interested in ${lesson.name.toLowerCase()} crochet lessons (${lesson.format.toLowerCase()}). Please share available times and help me book. I would like to discuss the kit options.`)} external variant={lesson.recommended ? "gold" : "outline"} className="mt-6 w-full">Enquire about {lesson.name === "Beginner package" ? "this package" : "this lesson"}</ButtonLink>
+                  {!lesson.kitOfferUnit && <p className="mt-3 text-sm">{lesson.unit}</p>}
+                  <p className="mt-4 text-sm font-semibold">Optional kit · R{lesson.kit - lesson.price} extra{lesson.kitItems && " once per learner"}</p>
+                  {lesson.kitItems ? (
+                    <details className="mt-2 text-sm">
+                      <summary className="min-h-11 cursor-pointer py-3 underline underline-offset-4">What’s in the private lesson kit?</summary>
+                      <dl className="divide-y divide-ink/15">
+                        {lesson.kitItems.map((item) => (
+                          <div key={item.name} className="flex justify-between gap-3 py-2">
+                            <dt>{item.name}</dt>
+                            <dd className="shrink-0">R{item.price}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </details>
+                  ) : (
+                    <p className={`mt-1 text-sm leading-relaxed ${lesson.recommended ? "text-cream/80" : "text-ink/75"}`}>{lesson.kitContents ?? KIT_CONTENTS_ON_REQUEST}</p>
+                  )}
+                  {lesson.homeVisits && (
+                    <div className="mt-3 border-l-2 border-gold-deep bg-sand px-4 py-3 text-sm leading-relaxed">
+                      <p className="font-semibold">A separate call-out fee applies to every home visit.</p>
+                      <a href="#home-visit-fees" className="mt-1 inline-flex min-h-11 items-center underline underline-offset-4">See home-visit fees</a>
+                    </div>
+                  )}
+                  <ButtonLink
+                    href={buildWhatsAppLink(lesson.homeVisits
+                      ? "Hi MelCrochet! I'd like to enquire about a private crochet lesson. My preferred location is [Northwold or my home]. If at home, my suburb is [suburb]. Could you confirm availability, kit options and the total cost, including any call-out fee?"
+                      : `Hi MelCrochet! I'm interested in ${lesson.name.toLowerCase()} crochet lessons (${lesson.format.toLowerCase()}). Please share available times and help me book. I would like to discuss the kit options.`)}
+                    external
+                    variant={lesson.recommended ? "gold" : "outline"}
+                    className="mt-6 w-full"
+                  >
+                    Enquire about {lesson.homeVisits ? "private lessons" : lesson.recommended ? "this package" : "this lesson"}
+                  </ButtonLink>
                 </div>
               </article>
             ))}
@@ -116,6 +186,25 @@ export default function CrochetLessonsPage() {
               <TextLink href={buildWhatsAppLink("Hi MelCrochet! I'd like to enquire about a group crochet class. Please share your group rates and availability.")} external className="mt-8">Ask about group rates</TextLink>
             </aside>
           </div>
+          <div className="mt-10 grid gap-px border border-ink/20 bg-ink/20 md:grid-cols-2">
+            <section id="home-visit-fees" aria-labelledby="home-visit-title" className="scroll-mt-24 bg-cream p-6 sm:p-8">
+              <h3 id="home-visit-title" className="font-display text-3xl">Call-out fees for home visits</h3>
+              <p className="mt-3 text-sm leading-relaxed text-ink/75">The fee covers travel and applies to every home visit. It’s based on the one-way driving distance from Northwold to your lesson address.</p>
+              <dl className="mt-4 divide-y divide-ink/15 border-y border-ink/15 text-sm">
+                {HOME_VISIT_FEES.map(({ distance, fee }) => (
+                  <div key={distance} className="flex justify-between gap-4 py-3">
+                    <dt>{distance}</dt>
+                    <dd className="shrink-0 font-semibold">{fee}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+            <section aria-labelledby="booking-policy-title" className="bg-cream p-6 sm:p-8">
+              <h3 id="booking-policy-title" className="font-display text-3xl">Booking, cancellations and rescheduling</h3>
+              <p className="mt-3 text-sm leading-relaxed text-ink/75">Your booking is confirmed once you’ve paid the deposit. Melissa will confirm your total and the deposit amount before you pay.</p>
+              <p className="mt-4 text-sm leading-relaxed text-ink/75">If you need to cancel or reschedule, please message Melissa on WhatsApp at least 24 hours before your lesson.</p>
+            </section>
+          </div>
         </div>
       </section>
 
@@ -124,7 +213,7 @@ export default function CrochetLessonsPage() {
           <div>
             <p className="label text-gold">Start with the essentials</p>
             <h2 id="kit-title" className="mt-6 text-display">Your first toolkit for a new favourite craft.</h2>
-            <p className="mt-6 max-w-lg leading-relaxed text-cream/80">Choose a starter kit with your lesson and take the guesswork out of getting started. Confirm the supplies for your chosen lesson with Melissa.</p>
+            <p className="mt-6 max-w-lg leading-relaxed text-cream/80">Kits vary by lesson. The private lesson kit is listed with its price above. Other kits can include the supplies below, and Melissa will confirm the exact contents for your lesson.</p>
             <ul className="mt-8 space-y-4">
               {["1 × yarn (100g)", "1 × crochet hook in a suitable size", "Small scissors", "Stitch markers", "Project notebook with a basic stitch guide"].map((item) => <li key={item} className="flex gap-3"><Check className="h-5 w-5 shrink-0 text-gold" aria-hidden="true" /><span>{item}</span></li>)}
             </ul>

@@ -36,6 +36,7 @@ describe("crochet lessons search visibility", () => {
     expect(service.offers[1]).toMatchObject({ price: 180 });
     expect(service.offers[2].priceSpecification).toMatchObject({ price: 280, unitText: "per person · full package" });
     expect(service.offers[8].priceSpecification).toMatchObject({ price: 200, unitText: "per hour" });
+    expect(service.offers[9].priceSpecification).toMatchObject({ price: 685, unitText: "for one hour and one kit" });
     expect(service.description).toContain("1 hour");
     expect(service).not.toHaveProperty("aggregateRating");
     expect(service).not.toHaveProperty("review");

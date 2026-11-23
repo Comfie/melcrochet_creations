@@ -45,7 +45,15 @@ const ORGANIZATION_REF = {
 
 /** Local teaching service; prices and billing units come from the visible lesson cards. */
 export function LessonsJsonLd({ lessons, image }: {
-  lessons: readonly { name: string; format: string; description: string; price: number; kit: number; unit: string }[];
+  lessons: readonly {
+    name: string;
+    format: string;
+    description: string;
+    price: number;
+    kit: number;
+    unit: string;
+    kitOfferUnit?: string;
+  }[];
   image: string;
 }) {
   const url = `${SITE.url}/crochet-lessons`;
@@ -70,20 +78,25 @@ export function LessonsJsonLd({ lessons, image }: {
           address: { "@type": "PostalAddress", addressLocality: "Northwold, Johannesburg", addressCountry: "ZA" },
         },
       },
-      offers: lessons.flatMap((lesson) => [false, true].map((withKit) => ({
-        "@type": "Offer",
-        name: `${lesson.name} crochet lessons — ${withKit ? "with starter kit" : "without kit"}`,
-        description: `${lesson.format}. ${lesson.description} Each session is 1 hour. Price ${lesson.unit}.`,
-        url: `${url}#lesson-options`,
-        price: withKit ? lesson.kit : lesson.price,
-        priceCurrency: "ZAR",
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: withKit ? lesson.kit : lesson.price,
+      offers: lessons.flatMap((lesson) => [false, true].map((withKit) => {
+        const price = withKit ? lesson.kit : lesson.price;
+        const unit = withKit ? lesson.kitOfferUnit ?? lesson.unit : lesson.unit;
+
+        return {
+          "@type": "Offer",
+          name: `${lesson.name} crochet lessons — ${withKit ? "with starter kit" : "without kit"}`,
+          description: `${lesson.format}. ${lesson.description} Each session is 1 hour. Price ${unit}.`,
+          url: `${url}#lesson-options`,
+          price,
           priceCurrency: "ZAR",
-          unitText: lesson.unit,
-        },
-      }))),
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price,
+            priceCurrency: "ZAR",
+            unitText: unit,
+          },
+        };
+      })),
     }} />
   );
 }
