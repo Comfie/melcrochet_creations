@@ -6,6 +6,7 @@ import Link from "next/link";
 import {
   Ellipsis,
   ExternalLink,
+  FileText,
   House,
   Inbox,
   LoaderCircle,
@@ -34,6 +35,7 @@ const SIDEBAR_ITEMS: readonly NavItem[] = [
   { href: "/admin/products", label: "Products", icon: Package },
   { href: "/admin/categories", label: "Categories", icon: Tags },
   { href: "/admin/enquiries", label: "Enquiries", icon: Inbox },
+  { href: "/admin/billing", label: "Quotes & Invoices", icon: FileText },
   { href: "/admin/testimonials", label: "Testimonials", icon: MessageSquareQuote },
   { href: "/admin/blog", label: "Blog", icon: Newspaper },
   { href: "/admin/team", label: "Team", icon: Users, ownerOnly: true },
@@ -47,7 +49,7 @@ const TAB_ITEMS: readonly NavItem[] = [
   { href: "/admin/more", label: "More", icon: Ellipsis },
 ];
 
-const UNDER_MORE = ["/admin/more", "/admin/categories", "/admin/testimonials", "/admin/blog", "/admin/team", "/admin/profile"];
+const UNDER_MORE = ["/admin/billing","/admin/more", "/admin/categories", "/admin/testimonials", "/admin/blog", "/admin/team", "/admin/profile"];
 
 interface Enquiry {
   id: string;

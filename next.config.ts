@@ -21,6 +21,7 @@ const DUPLICATE_HOSTS = ["www.melcrochet.co.za", "melcrochet-creations.vercel.ap
 export const HTML_LIMITED_BOTS = new RegExp(`${HTML_LIMITED_BOT_UA_RE.source}|Googlebot`, "i");
 
 const nextConfig: NextConfig = {
+  serverExternalPackages: ["pdfkit"],
   htmlLimitedBots: HTML_LIMITED_BOTS,
   images: {
     // AVIF first (typically 20–30% smaller than WebP at the same quality),

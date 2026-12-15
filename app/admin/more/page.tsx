@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import {
   ChevronRight,
   ExternalLink,
+  FileText,
   LogOut,
   MessageSquareQuote,
   Newspaper,
@@ -72,6 +73,11 @@ export default function MorePage() {
         </span>
         <ChevronRight className="h-5 w-5 shrink-0 text-brown/50" aria-hidden="true" />
       </Link>
+
+      <h2 className="label mb-2 mt-6 text-gold-deep">Orders</h2>
+      <ul className="overflow-hidden rounded-2xl bg-white ring-1 ring-brown/10">
+        <Row href="/admin/billing" label="Quotes & Invoices" description="Create documents and track payments" icon={FileText} />
+      </ul>
 
       <h2 className="label mb-2 mt-6 text-gold-deep">Website content</h2>
       <ul className="divide-y divide-brown/10 overflow-hidden rounded-2xl bg-white ring-1 ring-brown/10">

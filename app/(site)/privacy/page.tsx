@@ -9,9 +9,9 @@ import { buildWhatsAppLink } from "@/lib/whatsapp";
  * it in step with the code: the contact form (app/api/enquiries), WhatsApp
  * ordering (lib/whatsapp.ts), Google Analytics (lib/analytics.ts, only when
  * NEXT_PUBLIC_GA_MEASUREMENT_ID is set), Vercel Web Analytics, YouTube embeds
- * and hosting. Update PRIVACY_UPDATED whenever a practice changes.
+ * billing records and hosting. Update PRIVACY_UPDATED whenever a practice changes.
  */
-const PRIVACY_UPDATED = { iso: "2026-11-19", label: "19 November 2026" } as const;
+const PRIVACY_UPDATED = { iso: "2026-12-15", label: "15 December 2026" } as const;
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Notice",
@@ -68,6 +68,13 @@ const SECTIONS: Section[] = [
           you press send in WhatsApp. Once you do, your conversation with us takes place on
           WhatsApp (operated by Meta) and is also covered by WhatsApp&apos;s own privacy policy. We
           use what you share there to quote, make and deliver your order.
+        </p>
+        <p>
+          <strong>Quotes and invoices.</strong>{" "}
+          When we prepare a quote or invoice, we record your name, any contact or billing details
+          you provide, the order and its payment history. We use these details to prepare and
+          share your documents, fulfil your order and keep business records. These records are
+          kept in our private dashboard.
         </p>
         <p>
           <strong>Website analytics.</strong>{" "}

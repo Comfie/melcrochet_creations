@@ -121,3 +121,57 @@ model AdminUser {
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
 }
+
+enum BillingKind {
+  QUOTE
+  INVOICE
+}
+
+enum BillingStatus {
+  DRAFT
+  ISSUED
+  ACCEPTED
+}
+
+model BillingDocument {
+  id          String          @id @default(cuid())
+  kind        BillingKind
+  status      BillingStatus   @default(DRAFT)
+  reference   String?         @unique
+  revision    Int             @default(0)
+  customer    String
+  contact     String
+  subject     String
+  items       Json
+  notes       String
+  terms       String
+  deadline    String
+  depositRate Int             @default(0)
+  totalCents  Int
+  paidCents   Int             @default(0)
+  paymentInfo Json?
+  issuedAt    DateTime?
+  acceptedAt  DateTime?
+  quoteId     String?         @unique
+  quote       BillingDocument? @relation("QuoteInvoice", fields: [quoteId], references: [id])
+  invoice     BillingDocument? @relation("QuoteInvoice")
+  payments    BillingPayment[]
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+}
+
+model BillingPayment {
+  id          String          @id @default(cuid())
+  documentId  String
+  document    BillingDocument @relation(fields: [documentId], references: [id])
+  amountCents Int
+  note        String
+  createdAt   DateTime        @default(now())
+
+  @@index([documentId])
+}
+
+model BillingSettings {
+  id          String @id
+  paymentInfo Json
+}

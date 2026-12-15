@@ -1,10 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { X } from "lucide-react";
 import ConfirmDialog from "@/components/admin/ConfirmDialog";
 
+export type SlideOverHistory = { markerPushed: boolean; pendingBack: number | null };
+
 interface SlideOverProps {
+  /** Reuse the phone back-button entry when one sheet replaces another. */
+  sharedHistory?: RefObject<SlideOverHistory>;
   open: boolean;
   onClose: () => void;
   title: string;
@@ -19,6 +23,7 @@ interface SlideOverProps {
 
 export default function SlideOver({
   open,
+  sharedHistory,
   onClose,
   title,
   width = "md:max-w-lg",
@@ -66,24 +71,25 @@ export default function SlideOver({
   // page (and the half-filled form). A marker history entry is pushed on
   // open; going "back" pops it. Closing any other way removes the marker.
   // The deferred back() survives React StrictMode's mount→unmount→mount.
-  const markerPushed = useRef(false);
-  const pendingBack = useRef<number | null>(null);
+  const ownHistory = useRef<SlideOverHistory>({ markerPushed: false, pendingBack: null });
+  const historyRef = sharedHistory ?? ownHistory;
   useEffect(() => {
     if (!open) return;
-    if (pendingBack.current !== null) {
-      window.clearTimeout(pendingBack.current);
-      pendingBack.current = null;
-    } else if (!markerPushed.current) {
+    const history = historyRef.current;
+    if (history.pendingBack !== null) {
+      window.clearTimeout(history.pendingBack);
+      history.pendingBack = null;
+    } else if (!history.markerPushed) {
       window.history.pushState({ mcSheet: true }, "");
-      markerPushed.current = true;
+      history.markerPushed = true;
     }
 
     function onPop() {
-      markerPushed.current = false;
+      history.markerPushed = false;
       if (dirtyRef.current) {
         // Keep the sheet (and the marker) until she decides.
         window.history.pushState({ mcSheet: true }, "");
-        markerPushed.current = true;
+        history.markerPushed = true;
         setConfirmDiscard(true);
       } else {
         onCloseRef.current();
@@ -92,17 +98,17 @@ export default function SlideOver({
     window.addEventListener("popstate", onPop);
     return () => {
       window.removeEventListener("popstate", onPop);
-      if (markerPushed.current) {
-        pendingBack.current = window.setTimeout(() => {
-          pendingBack.current = null;
-          if (markerPushed.current && window.history.state?.mcSheet) {
-            markerPushed.current = false;
+      if (history.markerPushed) {
+        history.pendingBack = window.setTimeout(() => {
+          history.pendingBack = null;
+          if (history.markerPushed && window.history.state?.mcSheet) {
+            history.markerPushed = false;
             window.history.back();
           }
         }, 0);
       }
     };
-  }, [open]);
+  }, [open, historyRef]);
 
   if (!open) return null;
 
