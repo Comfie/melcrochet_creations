@@ -7,7 +7,8 @@ import { pageMetadata } from "@/lib/seo";
 import { PORTFOLIO } from "@/lib/portfolio";
 import { SITE } from "@/lib/site";
 import SeasonalEdit from "@/components/home/SeasonalEdit";
-import { getSeasonalCampaign, seasonalProducts } from "@/lib/seasons";
+import { getSeasonalCampaign, isChristmasSeason, seasonalProducts } from "@/lib/seasons";
+import { ChristmasGifts, ChristmasHero } from "@/components/home/ChristmasEdit";
 import Hero from "@/components/home/Hero";
 import Marquee from "@/components/home/Marquee";
 import CollectionsShowcase from "@/components/home/CollectionsShowcase";
@@ -42,7 +43,9 @@ export default async function Home() {
   const testimonials = await getTestimonials();
   const posts = await getPublishedBlogPosts();
 
-  const campaign = getSeasonalCampaign();
+  const today = new Date();
+  const campaign = getSeasonalCampaign(today);
+  const christmas = isChristmasSeason(today);
   const categoryName = new Map(categories.map((c) => [c.slug, c.name]));
   const signature = seasonalProducts(products, campaign).map(toCardProduct);
 
@@ -87,8 +90,17 @@ export default async function Home() {
       <OrganizationJsonLd />
       <WebSiteJsonLd />
 
-      <Hero campaign={campaign} />
-      <Marquee items={campaign.marquee} />
+      {christmas ? (
+        <>
+          <ChristmasHero />
+          <ChristmasGifts />
+        </>
+      ) : (
+        <>
+          <Hero campaign={campaign} />
+          <Marquee items={campaign.marquee} />
+        </>
+      )}
       <SeasonalEdit campaign={campaign} preview />
 
       {/* Brand statement */}

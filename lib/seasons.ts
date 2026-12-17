@@ -1,7 +1,23 @@
-import { PORTFOLIO, type PortfolioPhoto } from "@/lib/portfolio";
+import { OPENWORK_TOP, PORTFOLIO, type PortfolioPhoto } from "@/lib/portfolio";
 import type { CatalogueProduct } from "@/lib/catalogue";
 
 export type Season = "summer" | "autumn" | "winter" | "spring";
+
+const STOREFRONT_TIME_ZONE = "Africa/Johannesburg";
+const christmasCalendar = new Intl.DateTimeFormat("en-ZA", {
+  timeZone: STOREFRONT_TIME_ZONE,
+  month: "numeric",
+  day: "numeric",
+});
+
+/** Run the homepage Christmas edit from 1 through 26 December, local time. */
+export function isChristmasSeason(date: Date): boolean {
+  const parts = christmasCalendar.formatToParts(date);
+  const month = Number(parts.find(({ type }) => type === "month")?.value);
+  const day = Number(parts.find(({ type }) => type === "day")?.value);
+  return month === 12 && day <= 26;
+}
+
 export type SeasonalPiece = { id: string; photo: PortfolioPhoto; piece: string; gallery?: PortfolioPhoto[] };
 export type SeasonalCampaign = {
   id: "summer" | "autumn" | "winter";
@@ -28,8 +44,9 @@ export const SUMMER_CAMPAIGN: SeasonalCampaign = {
   marquee: ["Crochet bikinis", "Summer tops", "Openwork cardigans", "Crochet dresses", "Ruffle hats", "Handmade bags", "Made to order"],
   pieces: [
     { id: "bikinis", photo: PORTFOLIO.pinkBikini, piece: "crochet bikini" },
-    { id: "tops", photo: PORTFOLIO.orangeTop, piece: "summer crochet top" },
+    { id: "openwork-top", photo: OPENWORK_TOP.cover, piece: "long-sleeve openwork crochet top", gallery: OPENWORK_TOP.gallery },
     { id: "dresses", photo: PORTFOLIO.floralDress, piece: "summer crochet dress", gallery: [PORTFOLIO.floralDressBack, PORTFOLIO.floralDressWorn] },
+    { id: "tops", photo: PORTFOLIO.orangeTop, piece: "summer crochet top" },
     { id: "cardigans", photo: PORTFOLIO.redCardiganAlternate, piece: "openwork crochet cardigan", gallery: [PORTFOLIO.redCardiganFlatlay, PORTFOLIO.redCardigan] },
     { id: "colourblock-dress", photo: PORTFOLIO.colourblockDress, piece: "orange and cream crochet dress" },
     { id: "hats", photo: PORTFOLIO.beigeHat, piece: "ruffle crochet hat" },
@@ -76,7 +93,7 @@ const AUTUMN_CAMPAIGN: SeasonalCampaign = {
 
 /** South African meteorological seasons, resolved in the business's timezone. */
 export function calendarSeason(date: Date): Season {
-  const month = Number(new Intl.DateTimeFormat("en-ZA", { timeZone: "Africa/Johannesburg", month: "numeric" }).format(date));
+  const month = Number(new Intl.DateTimeFormat("en-ZA", { timeZone: STOREFRONT_TIME_ZONE, month: "numeric" }).format(date));
   if (month >= 3 && month <= 5) return "autumn";
   if (month >= 6 && month <= 8) return "winter";
   if (month >= 9 && month <= 11) return "spring";

@@ -4,6 +4,56 @@
  */
 export type PortfolioPhoto = { url: string; name: string; alt: string };
 
+export const OPENWORK_TOP = {
+  cover: {
+    url: "/portfolio/openwork-top/orange-studio.webp",
+    name: "Long-sleeve openwork crochet top",
+    alt: "Orange long-sleeve openwork crochet crop top on a mannequin against a white studio background",
+  },
+  gallery: [
+    {
+      url: "/portfolio/openwork-top/black-white-studio.webp",
+      name: "Black and white · Studio view",
+      alt: "Black-and-white striped openwork crochet top on a mannequin against a white studio background",
+    },
+    {
+      url: "/portfolio/openwork-top/orange-front.webp",
+      name: "Orange · Front view",
+      alt: "Front view of the orange crochet top in the garden, showing the cropped hem and long bell sleeves",
+    },
+    {
+      url: "/portfolio/openwork-top/black-white-front.webp",
+      name: "Black and white · Front view",
+      alt: "Front view of the black-and-white crochet top, showing its stripe pattern and long sleeves",
+    },
+    {
+      url: "/portfolio/openwork-top/orange-side.webp",
+      name: "Orange · Side view",
+      alt: "Angled view of the orange crochet top highlighting the shape of the sleeve",
+    },
+    {
+      url: "/portfolio/openwork-top/black-white-side.webp",
+      name: "Black and white · Side view",
+      alt: "Angled view of the black-and-white crochet top on a mannequin in the garden",
+    },
+    {
+      url: "/portfolio/openwork-top/orange-stitches.webp",
+      name: "Orange · Stitch detail",
+      alt: "Close-up of the orange and peach ladder stitches and scalloped hem",
+    },
+    {
+      url: "/portfolio/openwork-top/black-white-neckline.webp",
+      name: "Black and white · Neckline",
+      alt: "Detail of the boat neckline and black-and-white openwork stripes",
+    },
+    {
+      url: "/portfolio/openwork-top/black-white-stitches.webp",
+      name: "Black and white · Stitch detail",
+      alt: "Close-up of the black-and-white crochet ladders and sleeve joins",
+    },
+  ],
+} satisfies { cover: PortfolioPhoto; gallery: PortfolioPhoto[] };
+
 export const PORTFOLIO = {
   orangeTop: { url: "https://res.cloudinary.com/pk8vhsyp/image/upload/v1794477601/melcrochet/portfolio/orange-top-lifestyle.jpg", name: "Orange and cream crochet top", alt: "Orange crochet top with cream ruffle trim, worn outdoors" },
   redCardigan: { url: "https://res.cloudinary.com/pk8vhsyp/image/upload/v1794477602/melcrochet/portfolio/red-cardigan-lifestyle.jpg", name: "Red tie-front crochet cardigan", alt: "Red openwork crochet cardigan worn over a black dress" },

@@ -21,10 +21,27 @@ export default function SeasonalEdit({ campaign, preview = false }: { campaign: 
               </a>
               <p className="mt-2 text-sm text-ink/70">Made to order · Colours and size by arrangement</p>
               <TextLink href={buildWhatsAppLink(buildCustomOrderMessage({ piece }))} external className="mt-5">Request your own</TextLink>
-              {gallery && gallery.length > 0 && <details className="mt-5 border-t border-ink/15 pt-3">
-                <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold">More photos of this piece</summary>
-                <div className="mt-3 grid grid-cols-2 gap-3">{gallery.map((extra) => <a key={extra.url} href={extra.url} target="_blank" rel="noopener noreferrer" className="block"><div className="relative aspect-[3/4] overflow-hidden bg-cream"><Image src={extra.url} alt={extra.alt} fill quality={95} sizes="(max-width: 640px) 50vw, 20vw" className="object-contain" /></div><span className="mt-2 block text-xs text-ink/70">{extra.name}</span></a>)}</div>
-              </details>}
+              {gallery && gallery.length > 0 && (preview && campaign.id === "summer" ? (
+                <div>
+                  <TextLink href={`${campaign.href}#${id}`} className="mt-2 min-h-11">
+                    See more photos
+                  </TextLink>
+                </div>
+              ) : (
+                <details className="mt-5 border-t border-ink/15 pt-3">
+                  <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold">More photos of this piece</summary>
+                  <div className="mt-3 grid grid-cols-2 gap-3">
+                    {gallery.map((extra) => (
+                      <a key={extra.url} href={extra.url} target="_blank" rel="noopener noreferrer" className="block">
+                        <div className="relative aspect-[3/4] overflow-hidden bg-cream">
+                          <Image src={extra.url} alt={extra.alt} fill quality={95} sizes="(max-width: 639px) 50vw, (max-width: 1023px) 25vw, 17vw" className="object-contain" />
+                        </div>
+                        <span className="mt-2 block text-xs text-ink/70">{extra.name}</span>
+                      </a>
+                    ))}
+                  </div>
+                </details>
+              ))}
             </article>
           ))}
         </div>

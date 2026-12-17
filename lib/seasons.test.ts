@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calendarSeason, getSeasonalCampaign, seasonalProducts, SUMMER_CAMPAIGN } from "./seasons";
+import { calendarSeason, getSeasonalCampaign, isChristmasSeason, seasonalProducts, SUMMER_CAMPAIGN } from "./seasons";
 import type { CatalogueProduct } from "./catalogue";
 
 function product(id: string, name: string, slug: string, featured = false): CatalogueProduct {
@@ -18,6 +18,17 @@ describe("South African seasonal merchandising", () => {
     expect(calendarSeason(new Date("2026-05-31T21:59:59Z"))).toBe("autumn");
     expect(calendarSeason(new Date("2026-05-31T22:00:00Z"))).toBe("winter");
     expect(calendarSeason(new Date("2026-08-31T22:00:00Z"))).toBe("spring");
+  });
+
+  it.each([
+    ["2026-11-30T21:59:59Z", false],
+    ["2026-11-30T22:00:00Z", true],
+    ["2026-12-26T21:59:59Z", true],
+    ["2026-12-26T22:00:00Z", false],
+    ["2027-01-01T10:00:00Z", false],
+    ["2027-12-25T10:00:00Z", true],
+  ])("sets the Christmas edit at %s to %s in Johannesburg", (date, expected) => {
+    expect(isChristmasSeason(new Date(date))).toBe(expected);
   });
 
   it("leads with summer in spring, then layers and winter wear as the year changes", () => {
