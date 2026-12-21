@@ -5,18 +5,15 @@ import { SITE } from "@/lib/site";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
 /**
- * Privacy notice (POPIA). Describes only what the site actually does — keep
- * it in step with the code: the contact form (app/api/enquiries), WhatsApp
- * ordering (lib/whatsapp.ts), Google Analytics (lib/analytics.ts, only when
- * NEXT_PUBLIC_GA_MEASUREMENT_ID is set), Vercel Web Analytics, YouTube embeds
- * billing records and hosting. Update PRIVACY_UPDATED whenever a practice changes.
+ * Keep this notice in step with the production site's data practices and
+ * update PRIVACY_UPDATED when they change.
  */
-const PRIVACY_UPDATED = { iso: "2026-12-15", label: "15 December 2026" } as const;
+const PRIVACY_UPDATED = { iso: "2026-12-21", label: "21 December 2026" } as const;
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Notice",
   description:
-    "How MelCrochet Gifted Hands collects, uses and protects your personal information — contact form, WhatsApp orders, website analytics and your POPIA rights.",
+    "How MelCrochet Gifted Hands handles enquiries, WhatsApp orders, quotes, invoices and cookieless website analytics, and how to exercise your POPIA rights.",
   path: "/privacy",
 });
 
@@ -36,7 +33,7 @@ const SECTIONS: Section[] = [
           (our Information Officer under the Protection of Personal Information Act, 2013 — POPIA).
         </p>
         <p>
-          Questions about this notice or your information:{" "}
+          For questions about this notice or your information, email{" "}
           <a href={`mailto:${SITE.email}`} className={LINK}>
             {SITE.email}
           </a>{" "}
@@ -62,12 +59,10 @@ const SECTIONS: Section[] = [
         </p>
         <p>
           <strong>WhatsApp orders and enquiries.</strong>{" "}
-          Our &ldquo;Order via WhatsApp&rdquo; and
-          custom-order buttons open WhatsApp with a message already filled in — for example the
-          product, the colour and size you chose, and a link to the product. Nothing is sent until
-          you press send in WhatsApp. Once you do, your conversation with us takes place on
-          WhatsApp (operated by Meta) and is also covered by WhatsApp&apos;s own privacy policy. We
-          use what you share there to quote, make and deliver your order.
+          Our WhatsApp links can open a draft with details such as the product, the colour and size
+          you chose or the lesson you&apos;re interested in. We receive your message when you send it.
+          WhatsApp is operated by Meta and has its own privacy policy. We use what you share to
+          answer enquiries, arrange lessons, and quote, make and deliver orders.
         </p>
         <p>
           <strong>Quotes and invoices.</strong>{" "}
@@ -77,24 +72,10 @@ const SECTIONS: Section[] = [
           kept in our private dashboard.
         </p>
         <p>
-          <strong>Website analytics.</strong>{" "}
-          We use Google Analytics to understand how visitors
-          use the site — for example which pages and products are viewed, how people arrive, the
-          type of device and browser, approximate location (country or city) and whether a
-          WhatsApp, call or enquiry button was tapped. This helps us improve the site and see which
-          pieces people are interested in. We never send your name, contact details or the content
-          of your messages to Google Analytics. See{" "}
-          <a href="#cookies" className={LINK}>
-            Cookies and analytics
-          </a>{" "}
-          below.
-        </p>
-        <p>
           <strong>Technical information.</strong>{" "}
-          Like all websites, our hosting provider
-          automatically processes technical data such as your IP address and browser details to
-          deliver pages securely and to protect the site from abuse (for example, limiting
-          repeated contact-form submissions).
+          Our hosting provider processes information such as your IP address and browser details
+          to deliver the site. We also use IP addresses to limit repeated contact-form submissions
+          and protect the site from abuse.
         </p>
       </>
     ),
@@ -105,40 +86,33 @@ const SECTIONS: Section[] = [
     body: (
       <>
         <p>
-          We use Vercel Web Analytics to count visitors and page views and see which countries
-          visitors come from, which sites referred them and what devices they use. Vercel reports
-          this data in aggregate and measures visits without using cookies.
+          <strong>Public website.</strong>{" "}
+          You can browse the shop and send an enquiry without accepting cookies. We don&apos;t use
+          Google Analytics or advertising cookies on the public site.
         </p>
         <p>
-          The shop itself does not need cookies to work. Google Analytics sets first-party cookies
-          (named <code>_ga</code> and <code>_ga_…</code>) to recognise returning visits. We have
-          configured it with advertising features, ad personalisation and Google signals switched
-          off, so it is not used to show you ads.
-        </p>
-        <p>
-          If your browser sends a{" "}
-          <a href="https://globalprivacycontrol.org" target="_blank" rel="noopener noreferrer" className={LINK}>
-            Global Privacy Control
-          </a>{" "}
-          signal, we tell Google Analytics not to store analytics cookies. You can also block or
-          delete cookies in your browser settings, or install Google&apos;s{" "}
-          <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className={LINK}>
-            Analytics opt-out browser add-on
-          </a>
-          . More about how Google uses this data:{" "}
-          <a
-            href="https://policies.google.com/technologies/partner-sites"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={LINK}
-          >
-            How Google uses information from sites that use its services
+          <strong>Website analytics.</strong>{" "}
+          We use Vercel Web Analytics to understand which pages are visited and see broad trends
+          such as referring sites, countries and device types. Vercel measures visits without
+          using cookies and reports the results to us as aggregate statistics. Read more in{" "}
+          <a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noopener noreferrer" className={LINK}>
+            Vercel&apos;s analytics privacy documentation
           </a>
           .
         </p>
         <p>
-          Some journal stories include YouTube videos. These use YouTube&apos;s privacy-enhanced
-          mode, so YouTube does not set cookies until you choose to play a video.
+          <strong>Staff dashboard.</strong>{" "}
+          When a staff member signs in, we use an essential session cookie to keep them signed in
+          and protect access to the dashboard.
+        </p>
+        <p>
+          <strong>Embedded videos.</strong>{" "}
+          Some journal pages embed YouTube videos in privacy-enhanced mode. The player is provided
+          by YouTube and may process technical information when it loads or when you use it. See{" "}
+          <a href="https://support.google.com/youtube/answer/171780?expand=PrivacyEnhancedMode&amp;hl=en" target="_blank" rel="noopener noreferrer" className={LINK}>
+            YouTube&apos;s guide to embedded videos
+          </a>
+          .
         </p>
       </>
     ),
@@ -149,16 +123,13 @@ const SECTIONS: Section[] = [
     body: (
       <>
         <p>
-          We don&apos;t sell or rent your personal information. We share it only with the service
-          providers that run this website and our ordering, and only for that purpose: website
-          hosting and Web Analytics (Vercel), our database host (Railway), image hosting
-          (Cloudinary), Google Analytics (Google), WhatsApp (Meta), and the courier you choose
-          when we arrange delivery of your order.
+          We don&apos;t sell or rent your personal information. We use Vercel for website hosting
+          and analytics, Railway for our database and Cloudinary for image hosting. Where relevant,
+          we also use WhatsApp (Meta) for messages and YouTube (Google) for embedded videos. If we
+          arrange delivery, we share the details needed to deliver your order with the courier.
         </p>
         <p>
-          Some of these providers store information on servers outside South Africa. We use
-          established providers that protect personal information under their own data-protection
-          terms, as POPIA requires for cross-border transfers.
+          Some of these providers may process information outside South Africa.
         </p>
       </>
     ),
@@ -168,10 +139,10 @@ const SECTIONS: Section[] = [
     title: "How long we keep it",
     body: (
       <p>
-        We keep contact-form messages and order conversations for as long as we need them to
-        answer you, complete your order and keep reasonable business records, and then delete
-        them. Google Analytics data is kept for a maximum of 14 months. You can ask us to delete
-        your information sooner (see below).
+        We keep enquiries and order conversations for as long as needed to respond, complete
+        orders and keep business records. We keep quotes, invoices and payment records as needed
+        for accounting and applicable record-keeping requirements. You can ask us to delete
+        information we no longer need to keep.
       </p>
     ),
   },
@@ -180,9 +151,8 @@ const SECTIONS: Section[] = [
     title: "How we protect it",
     body: (
       <p>
-        The site is served only over encrypted HTTPS, contact-form messages are stored in a
-        password-protected database that only we can access, and we collect only what we need to
-        help you.
+        The site uses HTTPS. Access to enquiries, quotes and invoices through the staff dashboard
+        requires a staff login.
       </p>
     ),
   },
