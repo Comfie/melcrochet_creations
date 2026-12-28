@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/CappedImage";
 import { cld } from "@/lib/cloudinary-url";
 
 /**
@@ -34,17 +34,15 @@ export default function CollectionFeature({
   const number = String(index).padStart(2, "0");
 
   return (
-    <Link href={href ?? `/products?collection=${slug}`} className="group block">
+    <Link href={href ?? `/collections/${slug}`} className="group block">
       <div className={`reveal-img relative w-full overflow-hidden ${aspect} ${imageUrl ? "bg-sand" : "bg-brown"}`}>
         {imageUrl ? (
           <>
-            <Image
+            <Image limit={1400}
               src={cld(imageUrl, "gallery")}
               alt=""
               fill
               sizes={sizes}
-              placeholder="blur"
-              blurDataURL={cld(imageUrl, "blur")}
               className="object-cover transition-transform duration-[1400ms] ease-[var(--ease-editorial)] group-hover:scale-[1.05]"
             />
             <div aria-hidden="true" className="absolute inset-0 bg-ink/0 transition-colors duration-700 group-hover:bg-ink/10" />

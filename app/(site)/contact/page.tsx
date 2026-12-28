@@ -4,6 +4,7 @@ import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { PHONE_HREF, SITE } from "@/lib/site";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import ContactQR from "@/components/ContactQR";
 import EnquiryForm from "@/components/EnquiryForm";
 import { FacebookIcon, InstagramIcon, YouTubeIcon } from "@/components/SocialIcons";
 
@@ -59,9 +60,24 @@ export default function ContactPage() {
             form and we&apos;ll reply as soon as we can.
           </p>
           <div className="mt-10">
-            <WhatsAppButton href={buildWhatsAppLink()} label="Message us on WhatsApp" tone="gold" size="lg" />
+            <WhatsAppButton href={buildWhatsAppLink()} label="Enquire via WhatsApp" tone="gold" size="lg" />
           </div>
 
+          <section aria-labelledby="business-hours" className="mt-10 max-w-md">
+            <h2 id="business-hours" className="label text-gold">Business hours</h2>
+            <dl className="mt-3 divide-y divide-cream/20 text-sm">
+              <div className="flex flex-wrap justify-between gap-2 py-3">
+                <dt>{SITE.hours.days[0]}–{SITE.hours.days.at(-1)}</dt>
+                <dd className="tabular-nums">{SITE.hours.opens}–{SITE.hours.closes}</dd>
+              </div>
+              <div className="flex flex-wrap justify-between gap-2 py-3">
+                <dt>Sundays and public holidays</dt>
+                <dd>Closed</dd>
+              </div>
+            </dl>
+          </section>
+          {/* TODO(melcrochet): supply real content for a specific response window. */}
+          <ContactQR/>
           <ul className="mt-16 border-t border-cream/15">
             {CHANNELS.map((c) => (
               <li key={c.label} className="border-b border-cream/15">
@@ -93,7 +109,7 @@ export default function ContactPage() {
           <h2 className="mt-6 text-section">
             We&apos;d love to <span className="italic">hear from you.</span>
           </h2>
-          <div className="mt-12 max-w-xl">
+          <div id="message" className="mt-12 max-w-xl scroll-mt-24">
             <EnquiryForm />
           </div>
         </div>

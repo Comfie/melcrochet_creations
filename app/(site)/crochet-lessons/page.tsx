@@ -1,3 +1,4 @@
+import LessonBooking from "@/components/LessonBooking";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { LESSON_PHOTOS } from "@/lib/lesson-photos";
@@ -75,7 +76,7 @@ export default function CrochetLessonsPage() {
             <p className="mt-8 max-w-xl font-display text-lede">Learn to crochet with Melissa, one patient stitch at a time.</p>
             <p className="mt-5 max-w-lg leading-relaxed text-ink/75">Learn to crochet in Northwold, Johannesburg, with friendly, in-person classes for beginners and experienced makers. From your very first chain to a piece you’re proud to say you made, find your rhythm with Melissa. All ages welcome.</p>
             <div className="mt-8 flex flex-wrap items-center gap-6">
-              <ButtonLink href={enquiry} external size="lg"><MessageCircle size={18} aria-hidden="true" />Enquire about lessons</ButtonLink>
+              <ButtonLink href={enquiry} external size="lg"><MessageCircle size={18} aria-hidden="true" />Enquire via WhatsApp</ButtonLink>
               <TextLink href="#lesson-options">Find your class</TextLink>
             </div>
             <p className="mt-5 text-sm text-ink/65">1 hour per session · From R100 per person · Starter kits available</p>
@@ -116,10 +117,10 @@ export default function CrochetLessonsPage() {
         </div>
       </section>
 
-      <section id="lesson-options" aria-labelledby="options-title" className="scroll-mt-24 bg-sand py-20 sm:py-28">
+      <section aria-labelledby="lesson-options" className="bg-sand py-20 sm:py-28">
         <div className="shell">
           <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
-            <h2 id="options-title" className="text-display">Find your next stitch.</h2>
+            <h2 id="lesson-options" tabIndex={-1} className="scroll-mt-24 text-display">Find your next stitch.</h2>
             <p className="max-w-lg leading-relaxed text-ink/75">Every session is 1 hour. Try a single lesson, choose a package of 3 or 4 one-hour sessions, or get help with your own project. Bring your supplies or add a kit.</p>
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -171,7 +172,7 @@ export default function CrochetLessonsPage() {
                     variant={lesson.recommended ? "gold" : "outline"}
                     className="mt-6 w-full"
                   >
-                    Enquire about {lesson.homeVisits ? "private lessons" : lesson.recommended ? "this package" : "this lesson"}
+                    Enquire via WhatsApp
                   </ButtonLink>
                 </div>
               </article>
@@ -180,9 +181,10 @@ export default function CrochetLessonsPage() {
               <Users className="h-8 w-8 text-gold-deep" strokeWidth={1.5} aria-hidden="true" />
               <h3 className="mt-5 font-display text-4xl">Make it a shared experience.</h3>
               <p className="mt-4 text-sm leading-relaxed text-ink/75">Gather 3–6 people for a group class. Special rates are available for friends, churches, community organisations and events.</p>
-              <TextLink href={buildWhatsAppLink("Hi MelCrochet! I'd like to enquire about a group crochet class. Please share your group rates and availability.")} external className="mt-8">Ask about group rates</TextLink>
+              <TextLink href={buildWhatsAppLink("Hi MelCrochet! I'd like to enquire about a group crochet class. Please share your group rates and availability.")} external className="mt-8">Enquire via WhatsApp</TextLink>
             </aside>
           </div>
+          <LessonBooking lessons={LESSONS}/>
           <div className="mt-10 grid gap-px border border-ink/20 bg-ink/20 md:grid-cols-2">
             <section id="home-visit-fees" aria-labelledby="home-visit-title" className="scroll-mt-24 bg-cream p-6 sm:p-8">
               <h3 id="home-visit-title" className="font-display text-3xl">Call-out fees for home visits</h3>
@@ -227,7 +229,7 @@ export default function CrochetLessonsPage() {
             <p className="mt-6 text-lg">Graceland One, Northwold</p>
             <p className="mt-2 text-cream/75">Johannesburg · Flexible class times</p>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-cream/75">Tell Melissa your experience level and preferred days. She’ll help you choose a lesson and confirm availability and booking details.</p>
-            <ButtonLink href={enquiry} external variant="gold" className="mt-8 self-start">Ask about available times</ButtonLink>
+            <ButtonLink href={enquiry} external variant="gold" className="mt-8 self-start">Enquire via WhatsApp</ButtonLink>
           </div>
         </div>
       </section>
@@ -245,7 +247,7 @@ export default function CrochetLessonsPage() {
         <div className="shell">
           <h2 id="start-title" className="text-display">Your hands can make wonderful things.</h2>
           <p className="mx-auto mt-6 max-w-xl leading-relaxed text-ink/75">Not sure where to start? Say hello to Melissa. Together, we’ll find a lesson that suits you.</p>
-          <div className="mt-8"><ButtonLink href={enquiry} external size="lg"><MessageCircle size={18} aria-hidden="true" />Let’s plan your first lesson</ButtonLink></div>
+          <div className="mt-8"><ButtonLink href={enquiry} external size="lg"><MessageCircle size={18} aria-hidden="true" />Enquire via WhatsApp</ButtonLink></div>
           <p className="mt-6 text-sm">Prefer to call? <a href={PHONE_HREF} className="underline underline-offset-4">{SITE.whatsappDisplay}</a></p>
         </div>
       </section>

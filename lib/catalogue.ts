@@ -1,3 +1,5 @@
+import { parseVariantList } from "./product-variants";
+import { startingPrice } from "./format-price";
 import { parseGallery } from "@/lib/product-gallery";
 
 /** The fields of a product row (with its category) that the storefront reads. */
@@ -7,6 +9,10 @@ export type CatalogueProduct = {
   name: string;
   priceType: "FIXED" | "QUOTE";
   price: unknown;
+  colours?: string | null;
+  sizes?: string | null;
+  priceFrom?: number | null;
+  createdAt?: Date | string;
   currency: string;
   imageUrl: string | null;
   gallery: unknown;
@@ -27,8 +33,12 @@ export function toCardProduct(product: CatalogueProduct) {
     id: product.id,
     slug: product.slug,
     name: product.name,
+    colours: parseVariantList(product.colours),
+    sizes: parseVariantList(product.sizes),
     priceType: product.priceType,
-    price: product.price,
+    price: startingPrice(product.priceType, product.price),
+    priceFrom: product.priceFrom ?? startingPrice(product.priceType, product.price),
+    createdAt: product.createdAt ? new Date(product.createdAt).getTime() : 0,
     currency: product.currency,
     imageUrl: product.imageUrl,
     leadTime: product.leadTime,
@@ -43,7 +53,7 @@ export function toCardProduct(product: CatalogueProduct) {
  */
 export function photographedIn<T extends CatalogueProduct>(
   products: readonly T[],
-  categorySlugs: readonly string[]
+  categorySlugs: readonly string[],
 ): T[] {
   return products.filter((p) => p.imageUrl && categorySlugs.includes(p.category.slug));
 }
@@ -89,7 +99,7 @@ export function singularPiece(categoryName: string): string {
  */
 export function collectionLead<T extends CatalogueProduct>(
   products: readonly T[],
-  collection: { categorySlugs: readonly string[]; leadProductSlugs?: readonly string[] }
+  collection: { categorySlugs: readonly string[]; leadProductSlugs?: readonly string[] },
 ): T | null {
   for (const slug of collection.leadProductSlugs ?? []) {
     const match = products.find((p) => p.slug === slug && p.imageUrl);

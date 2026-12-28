@@ -52,7 +52,7 @@ export default function FaqPage() {
               <p className="mt-4 max-w-xs font-sans text-sm leading-relaxed text-ink/70">
                 Every order is personal, so if your question isn&apos;t here, just ask.
               </p>
-              <WhatsAppButton href={buildWhatsAppLink()} label="Ask on WhatsApp" className="mt-8" />
+              <WhatsAppButton href={buildWhatsAppLink()} label="Enquire via WhatsApp" className="mt-8" />
             </div>
           </aside>
 

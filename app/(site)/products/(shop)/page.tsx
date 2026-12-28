@@ -8,7 +8,7 @@ import { toCardProduct, type CatalogueProduct } from "@/lib/catalogue";
 import { buildCustomOrderMessage, buildWhatsAppLink } from "@/lib/whatsapp";
 import { getSeasonalCampaign, seasonalProducts } from "@/lib/seasons";
 import CategoryFilter from "@/components/CategoryFilter";
-import ProductCard from "@/components/ProductCard";
+import ShopGrid from "@/components/ShopGrid";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import OrderingInfo from "@/components/OrderingInfo";
 import { BreadcrumbJsonLd, type BreadcrumbItem } from "@/components/seo/JsonLd";
@@ -24,7 +24,7 @@ type Props = {
 const SHOP_SEO = {
   title: "Shop Handmade Crochet Products in South Africa",
   description:
-    "Browse handmade crochet fashion, blankets, bags, hats, baskets and gifts — made to order in South Africa. Order via WhatsApp.",
+    "Browse handmade crochet fashion, blankets, bags, hats, baskets and gifts — made in Johannesburg, South Africa. Collection by arrangement.",
 } as const;
 
 /**
@@ -62,7 +62,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     return pageMetadata({
       title: collectionRecord.seo.title,
       description: collectionRecord.seo.description,
-      path: `/products?collection=${collectionRecord.slug}`,
+      path: `/collections/${collectionRecord.slug}`,
     });
   }
 
@@ -105,7 +105,7 @@ export default async function ProductsPage({ searchParams }: Props) {
     ? `${products.length} ${products.length === 1 ? "piece matches" : "pieces match"} your search.`
     : activeCategory?.blurb ??
       activeCollection?.tagline ??
-      "Every piece is made to order by hand. Prices shown are per item — reach out on WhatsApp for custom sizes, colours, or bulk orders.";
+      "Handmade to order in Johannesburg, with collection by arrangement. Prices shown are per item — reach out on WhatsApp for custom sizes, colours, or bulk orders.";
 
   const campaign = getSeasonalCampaign();
   const seasonal = !category && !collection && !search ? seasonalProducts(products, campaign, products.length) : [];
@@ -117,7 +117,7 @@ export default async function ProductsPage({ searchParams }: Props) {
     { name: "Home", path: "/" },
     { name: "Shop", path: "/products" },
     ...(activeCollection && !search
-      ? [{ name: activeCollection.name, path: `/products?collection=${activeCollection.slug}` }]
+      ? [{ name: activeCollection.name, path: `/collections/${activeCollection.slug}` }]
       : []),
     ...(activeCategory && !search
       ? [{ name: activeCategory.name, path: `/products?category=${activeCategory.slug}` }]
@@ -150,7 +150,7 @@ export default async function ProductsPage({ searchParams }: Props) {
                 <>
                   <li aria-hidden="true">/</li>
                   <li>
-                    <Link href={`/products?collection=${activeCollection.slug}`} className="hover:text-ink">
+                    <Link href={`/collections/${activeCollection.slug}`} className="hover:text-ink">
                       {activeCollection.name}
                     </Link>
                   </li>
@@ -184,7 +184,7 @@ export default async function ProductsPage({ searchParams }: Props) {
               return (
                 <Link
                   key={c.slug}
-                  href={`/products?collection=${c.slug}`}
+                  href={`/collections/${c.slug}`}
                   aria-current={active ? "page" : undefined}
                   className={tabClass(active)}
                 >
@@ -202,7 +202,7 @@ export default async function ProductsPage({ searchParams }: Props) {
               type="search"
               defaultValue={search}
               placeholder="Search"
-              className="w-40 bg-transparent py-2 font-sans text-sm placeholder:text-ink/50 focus:outline-none focus-visible:outline-none focus-visible:shadow-none xl:w-56"
+              className="w-40 bg-transparent py-2 font-sans text-sm placeholder:text-ink/70 focus:outline-none focus-visible:outline-none focus-visible:shadow-none xl:w-56"
             />
           </Form>
         </div>
@@ -215,7 +215,7 @@ export default async function ProductsPage({ searchParams }: Props) {
               <CategoryFilter
                 categories={railCategories}
                 activeSlug={category}
-                allHref={activeCollection ? `/products?collection=${activeCollection.slug}` : "/products"}
+                allHref={activeCollection ? `/collections/${activeCollection.slug}` : "/products"}
                 allLabel={activeCollection ? `All ${activeCollection.name}` : "All"}
               />
             </div>
@@ -239,11 +239,11 @@ export default async function ProductsPage({ searchParams }: Props) {
                 {search ? "Nothing matches — yet." : "This collection is being made."}
               </p>
               <p className="mt-4 font-sans text-ink/70">
-                Message us on WhatsApp — we&apos;re happy to take a custom order.
+                Enquire via WhatsApp — we&apos;re happy to take a custom order.
               </p>
               <WhatsAppButton
                 href={buildWhatsAppLink(buildCustomOrderMessage({ piece: search ?? activeCategory?.name ?? null }))}
-                label="Ask about a custom piece"
+                label="Request a custom piece"
                 className="mt-8"
                 dataAttributes={analyticsAttributes(ANALYTICS_EVENTS.customOrderEnquiry, {
                   piece: search ? "search" : activeCategory?.name ?? "unspecified",
@@ -252,16 +252,8 @@ export default async function ProductsPage({ searchParams }: Props) {
               />
             </div>
           ) : (
-            <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-8 lg:gap-y-16">
-              {cards.flatMap((product, i) => {
-                const item = (
-                  <li key={product.id}>
-                    <ProductCard product={product} preload={i < 2} />
-                  </li>
-                );
-                if (!showInterstitial || i !== INTERSTITIAL_AFTER - 1) return [item];
-                return [
-                  item,
+            <ShopGrid cards={cards}>
+              {showInterstitial && (
                   <li
                     key="bespoke"
                     className="col-span-2 flex flex-col justify-between bg-brown p-6 text-cream sm:p-8 md:col-span-1"
@@ -281,10 +273,9 @@ export default async function ProductsPage({ searchParams }: Props) {
                         Request a custom piece
                       </Link>
                     </div>
-                  </li>,
-                ];
-              })}
-            </ul>
+                  </li>
+              )}
+            </ShopGrid>
           )}
         </div>
       </section>

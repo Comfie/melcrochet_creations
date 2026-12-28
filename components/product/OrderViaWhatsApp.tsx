@@ -1,33 +1,16 @@
 "use client";
 
+import { AddItem } from "../Enquiry";
 import { useMemo, useState } from "react";
 import { buildOrderMessage, buildWhatsAppLink } from "@/lib/whatsapp";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { ANALYTICS_EVENTS, analyticsAttributes, type AnalyticsParams } from "@/lib/analytics";
 
-/**
- * Colour name → hex for swatch rendering. Names not in the map render as
- * labelled chips with no swatch, so new admin-entered colours never break
- * the page. Extend as Mel's palette grows.
- */
-const COLOUR_HEX: Record<string, string> = {
-  cream: "#F5F0E1",
-  "sage green": "#9CAF88",
-  charcoal: "#36454F",
-  blue: "#4A6FA5",
-  "dusty pink": "#D8A7B1",
-  "mustard yellow": "#E1AD01",
-  white: "#FFFFFF",
-  purple: "#7E5A9B",
-  brown: "#7B5E42",
-  grey: "#9A9A9A",
-  red: "#C0392B",
-  maroon: "#6E1423",
-  black: "#151515",
-};
+import { COLOUR_SWATCH } from "@/lib/product-variants";
 const LIGHT_COLOURS = new Set(["cream", "white"]);
 
 interface Props {
+  standard?: {id:string; slug:string};
   productName: string;
   productUrl: string;
   colours: string[];
@@ -40,7 +23,7 @@ interface Props {
 const OPTION_BASE =
   "relative flex min-h-11 cursor-pointer items-center gap-2 border px-4 font-sans text-sm transition-colors duration-300 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ink";
 
-export function OrderViaWhatsApp({ productName, productUrl, colours, sizes, className, analyticsParams }: Props) {
+export function OrderViaWhatsApp({ standard, productName, productUrl, colours, sizes, className, analyticsParams }: Props) {
   const [colour, setColour] = useState<string | null>(null);
   // Pre-select when there's exactly one size — no decision to make, but
   // still included in the WhatsApp message.
@@ -94,7 +77,7 @@ export function OrderViaWhatsApp({ productName, productUrl, colours, sizes, clas
           <div className="flex flex-wrap gap-2">
             {colours.map((name) => {
               const key = name.trim().toLowerCase();
-              const hex = COLOUR_HEX[key];
+              const swatch = COLOUR_SWATCH[key];
               const selected = colour === name;
               return (
                 <label
@@ -112,14 +95,14 @@ export function OrderViaWhatsApp({ productName, productUrl, colours, sizes, clas
                     onChange={() => setColour(name)}
                     className="sr-only"
                   />
-                  {hex ? (
+                  {swatch ? (
                     <span
                       aria-hidden="true"
                       className={`h-5 w-5 rounded-full ${LIGHT_COLOURS.has(key) ? "border border-ink/20" : ""}`}
-                      style={{ backgroundColor: hex }}
+                      style={{ background: swatch }}
                     />
                   ) : null}
-                  <span>{name}</span>
+                  <span className="first-letter:uppercase">{name}</span>
                 </label>
               );
             })}
@@ -127,9 +110,10 @@ export function OrderViaWhatsApp({ productName, productUrl, colours, sizes, clas
         </fieldset>
       )}
 
+      {standard && <AddItem key={JSON.stringify([colour,size])} {...standard} name={productName} colour={colour??""} size={size??""}/>}
       <WhatsAppButton
         href={href}
-        label="Order via WhatsApp"
+        label="Enquire via WhatsApp"
         size="lg"
         className="w-full"
         dataAttributes={analyticsAttributes(ANALYTICS_EVENTS.whatsappOrderClick, {
@@ -140,6 +124,7 @@ export function OrderViaWhatsApp({ productName, productUrl, colours, sizes, clas
         })}
       />
 
+      <a className="inline-flex min-h-11 items-center text-sm underline" href="/contact#message">Use our contact form</a>
       {/* Gentle nudge, not a blocker — customers can still order without selecting. */}
       {colours.length > 0 && !colour && (
         <p className="mt-3 font-sans text-sm text-ink/65">

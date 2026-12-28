@@ -34,8 +34,9 @@ export default function GiftInspiration({ warmWeather = false }: { warmWeather?:
                 <Image src={photo.url} alt={photo.alt} fill quality={95} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-contain" />
               </div>
               <h3 className="mt-5 font-display text-2xl">{photo.name}</h3>
+              <p className="mt-3 text-sm font-semibold">Price on request</p><p className="text-sm text-ink/75">Size, yarn and design affect the price.</p>
               <p className="mt-2 text-sm leading-relaxed text-ink/75">{description}</p>
-              <TextLink href={buildWhatsAppLink(buildCustomOrderMessage({ piece }))} external className="mt-5">Enquire about a gift like this</TextLink>
+              <TextLink href={buildWhatsAppLink(buildCustomOrderMessage({ piece }))} external className="mt-5">Request a custom piece</TextLink>
             </article>
           ))}
         </div>

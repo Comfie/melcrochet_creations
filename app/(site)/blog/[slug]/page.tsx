@@ -1,3 +1,4 @@
+import {drafts} from "@/lib/journal-drafts";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -19,6 +20,8 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await getBlogPostBySlug(slug);
+  const draft=drafts.find(d=>d.slug===slug);
+  if(!post&&draft)return pageMetadata({title:draft.title,description:draft.description,path:"/blog/"+slug,noindex:true,article:{}});
   if (!post) return { title: "Post not found", robots: { index: false, follow: true } };
 
   return pageMetadata({
@@ -40,7 +43,11 @@ export default async function BlogPostPage({ params }: Props) {
   const post = await getBlogPostBySlug(slug);
 
   if (!post) {
-    notFound();
+    const draft=drafts.find(d=>d.slug===slug);
+    if(!draft)notFound();
+    return <article className="shell py-16"><p className="label">Journal draft</p><h1 className="mt-6 text-display">{draft.title}</h1>
+      {draft.headings.map(h=><section key={h} className="my-10"><h2 className="text-section">{h}</h2><p className="mt-4">{draft.body}</p></section>)}
+      <Link href={draft.path} className="underline">{draft.link}</Link></article>;
   }
 
   const more = (await getPublishedBlogPosts()).filter((p) => p.id !== post.id).slice(0, 2);

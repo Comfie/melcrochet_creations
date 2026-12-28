@@ -34,12 +34,13 @@ export default async function CollectionsPage() {
           <h1 className="mt-6 max-w-5xl text-hero">
             Crochet for the season.<br /><span className="italic text-gold">Made for you.</span>
           </h1>
-          <a href="#seasonal-edit" className="mt-8 inline-block border-b border-gold py-3 text-gold">Start with {campaign.label.toLowerCase()}</a>
+          {campaign.id !== "summer" && <a className="mr-6 inline-block border-b border-gold py-3 text-gold" href="/summer-collection">Summer collection</a>}
+          <a href={campaign.href} className="mt-8 inline-block border-b border-gold py-3 text-gold">Start with {campaign.label.toLowerCase()}</a>
           <nav aria-label="Jump to collection" className="mt-14 border-t border-cream/15">
             <ol className="flex flex-col sm:flex-row sm:flex-wrap">
               {COLLECTIONS.map((c, i) => (
                 <li key={c.slug} className="border-b border-cream/15 sm:flex-1 sm:border-b-0 sm:border-r sm:last:border-r-0">
-                  <a href={`#${c.slug}`} className="flex items-baseline gap-3 py-5 sm:px-4 sm:first:pl-0 hover:text-gold">
+                  <a href={`/collections/${c.slug}`} className="flex items-baseline gap-3 py-5 sm:px-4 sm:first:pl-0 hover:text-gold">
                     <span className="label tabular-nums text-gold">{String(i + 1).padStart(2, "0")}</span>
                     <span className="font-display text-xl">{c.name}</span>
                   </a>
@@ -50,7 +51,7 @@ export default async function CollectionsPage() {
         </div>
       </section>
 
-      <SeasonalEdit campaign={campaign} />
+      {campaign.id !== "summer" && <SeasonalEdit campaign={campaign} />}
 
       {COLLECTIONS.map((collection, i) => {
         const lead = collectionLead(products, collection);
@@ -87,7 +88,7 @@ export default async function CollectionsPage() {
                     {collection.name}
                   </h2>
                   <p className="mt-5 max-w-sm font-sans leading-relaxed text-ink/70">{collection.tagline}</p>
-                  <ButtonLink href={`/products?collection=${collection.slug}`} className="mt-8">
+                  <ButtonLink href={`/collections/${collection.slug}`} className="mt-8">
                     Shop the collection
                   </ButtonLink>
                   {lead && (

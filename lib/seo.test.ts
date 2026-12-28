@@ -85,20 +85,20 @@ describe("markdownToPlainText", () => {
 
 describe("productTitle", () => {
   it("adds the craft keyword and price", () => {
-    expect(productTitle(kingThrow)).toBe("King Throw Blanket – Handmade Crochet, R1600");
+    expect(productTitle(kingThrow)).toBe("King Throw Blanket – Handmade Crochet, R1\u00a0600");
   });
 
   it("doesn't repeat 'crochet' and handles quote-only pieces", () => {
     expect(
       productTitle({ ...kingThrow, name: "Custom Crochet Order", priceType: "QUOTE", price: null })
-    ).toBe("Custom Crochet Order – Handmade, Quote on Request");
+    ).toBe("Custom Crochet Order – Handmade, Price on request");
   });
 });
 
 describe("productMetaDescription", () => {
   it("adds verifiable context to a short description", () => {
     expect(productMetaDescription(kingThrow)).toBe(
-      "King Throw Blanket — handmade by MelCrochet with neat stitches and careful finishing. R1600, handmade to order in South Africa. Order via WhatsApp."
+      "King Throw Blanket — handmade by MelCrochet with neat stitches and careful finishing. R1\u00a0600, handmade to order in South Africa. Order via WhatsApp."
     );
   });
 

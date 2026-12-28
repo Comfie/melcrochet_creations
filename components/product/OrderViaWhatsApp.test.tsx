@@ -16,7 +16,7 @@ describe("OrderViaWhatsApp", () => {
     render(
       <OrderViaWhatsApp productName="Scrunchie" productUrl={productUrl} colours={[]} sizes={[]} />
     );
-    const link = screen.getByRole("link", { name: /order via whatsapp/i });
+    const link = screen.getByRole("link", { name: /Enquire via WhatsApp/i });
     const decoded = decodeURIComponent(link.getAttribute("href")!.split("?text=")[1]);
     expect(decoded).toContain("Hi MelCrochet! I'd like to order the Scrunchie.");
     expect(decoded).not.toContain("Colour:");
@@ -33,7 +33,7 @@ describe("OrderViaWhatsApp", () => {
       />
     );
     expect(screen.queryByText("Size")).not.toBeInTheDocument();
-    const link = screen.getByRole("link", { name: /order via whatsapp/i });
+    const link = screen.getByRole("link", { name: /Enquire via WhatsApp/i });
     const decoded = decodeURIComponent(link.getAttribute("href")!.split("?text=")[1]);
     expect(decoded).toContain("Size: 80x100cm");
   });
@@ -51,7 +51,7 @@ describe("OrderViaWhatsApp", () => {
 
     await user.click(screen.getByRole("radio", { name: "Sage Green" }));
 
-    const link = screen.getByRole("link", { name: /order via whatsapp/i });
+    const link = screen.getByRole("link", { name: /Enquire via WhatsApp/i });
     const decoded = decodeURIComponent(link.getAttribute("href")!.split("?text=")[1]);
     expect(decoded).toContain("Colour: Sage Green");
   });

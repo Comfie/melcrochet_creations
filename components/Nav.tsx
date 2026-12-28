@@ -5,6 +5,7 @@ import Link from "next/link";
 import Form from "next/form";
 import { usePathname } from "next/navigation";
 import { Menu, MessageCircle, Phone, Search, X } from "lucide-react";
+import { BasketLink } from "./Enquiry";
 import Logo from "@/components/Logo";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { PHONE_HREF, SITE } from "@/lib/site";
@@ -37,27 +38,34 @@ export default function Nav({ seasonalLink = { href: "/collections#seasonal-edit
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
-  // Lock page scroll behind the full-screen menu; Escape closes either panel.
-  useEffect(() => {
-    if (!menuOpen && !searchOpen) return;
-    const previous = document.body.style.overflow;
-    if (menuOpen) document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      setMenuOpen(false);
-      setSearchOpen(false);
-      menuButtonRef.current?.focus();
+  const searchButtonRef=useRef<HTMLButtonElement>(null);
+  const menu=useRef<HTMLDialogElement>(null);
+  const search=useRef<HTMLDialogElement>(null);
+  useEffect(()=>{
+    if(!menuOpen&&!searchOpen)return;
+    const dialog=(menuOpen?menu:search).current!;
+    const trigger=(menuOpen?menuButtonRef:searchButtonRef).current;
+    const previous=document.body.style.overflow;
+    document.body.style.overflow="hidden";
+    dialog.showModal();
+    if(searchOpen)searchInputRef.current?.focus();
+    function wrap(event:KeyboardEvent){
+      if(event.key!=="Tab")return;
+      const controls=dialog.querySelectorAll<HTMLElement>("a[href],button,input");
+      const first=controls[0],last=controls[controls.length-1];
+      if(event.shiftKey?document.activeElement===first:document.activeElement===last){
+        event.preventDefault();
+        (event.shiftKey?last:first).focus();
+      }
+    }
+    dialog.addEventListener("keydown",wrap);
+    return ()=>{
+      dialog.removeEventListener("keydown",wrap);
+      dialog.close();
+      document.body.style.overflow=previous;
+      trigger?.focus({preventScroll:true});
     };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = previous;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [menuOpen, searchOpen]);
-
-  useEffect(() => {
-    if (searchOpen) searchInputRef.current?.focus();
-  }, [searchOpen]);
+  },[menuOpen,searchOpen]);
 
   const closeAll = () => {
     setMenuOpen(false);
@@ -71,7 +79,7 @@ export default function Nav({ seasonalLink = { href: "/collections#seasonal-edit
         key={link.href}
         href={link.href}
         aria-current={active ? "page" : undefined}
-        className={`label relative whitespace-nowrap py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:bg-ink after:transition-transform after:duration-500 hover:text-ink ${
+        className={`label relative inline-flex min-h-11 items-center whitespace-nowrap py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:bg-ink after:transition-transform after:duration-500 hover:text-ink ${
           active ? "text-ink after:scale-x-100" : "text-ink/70 after:scale-x-0 hover:after:scale-x-100"
         }`}
       >
@@ -91,22 +99,22 @@ export default function Nav({ seasonalLink = { href: "/collections#seasonal-edit
 
       {/* Announcement bar — factual service promise only. */}
       <div className="bg-ink text-cream/80" data-ga-location="announcement_bar">
-        <p className="shell label flex h-9 items-center justify-center gap-2 text-center text-[0.625rem]">
-          <Link href={seasonalLink.href} className="text-cream hover:text-gold">{seasonalLink.label}</Link>
+        <p className="shell flex min-h-11 flex-wrap items-center justify-center gap-x-2 text-center text-[13px] font-semibold tracking-wide">
+          <Link href={seasonalLink.href} className="inline-flex min-h-11 items-center text-cream hover:text-gold">{seasonalLink.label}</Link>
           <span aria-hidden="true" className="hidden text-gold sm:inline">&middot;</span>
           <a
             href={buildWhatsAppLink()}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden text-cream hover:text-gold sm:inline"
+            className="hidden min-h-11 items-center text-cream hover:text-gold sm:inline-flex"
           >
-            Order on WhatsApp {SITE.whatsappDisplay}
+            Enquire via WhatsApp {SITE.whatsappDisplay}
           </a>
         </p>
       </div>
 
       <header data-ga-location="header" className="sticky top-0 z-50 border-b border-ink/10 bg-cream/92 backdrop-blur-md supports-[backdrop-filter]:bg-cream/85">
-        <div className="shell grid h-[4.5rem] grid-cols-[1fr_auto_1fr] items-center gap-4 lg:h-20">
+        <div className="shell grid h-[4.5rem] grid-cols-[1fr_auto_1fr] items-center gap-1 lg:h-20">
           {/* Left */}
           <div className="flex items-center">
             <button
@@ -127,7 +135,7 @@ export default function Nav({ seasonalLink = { href: "/collections#seasonal-edit
             <a
               href={PHONE_HREF}
               aria-label={`Call ${SITE.whatsappDisplay}`}
-              className="flex h-11 w-11 items-center justify-center text-ink/80 transition-colors hover:text-ink lg:hidden"
+              className="hidden h-11 w-11 items-center justify-center text-ink/80 sm:flex lg:hidden"
             >
               <Phone className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
             </a>
@@ -138,17 +146,19 @@ export default function Nav({ seasonalLink = { href: "/collections#seasonal-edit
 
           {/* Centre */}
           <Link href="/" aria-label={`${SITE.name} — home`} className="block" onClick={closeAll}>
-            <Logo variant="horizontal" decorative preload className="h-9 w-auto sm:h-11 lg:h-14" />
+            <Logo variant="horizontal" decorative preload className="h-8 w-auto sm:h-11 lg:h-14" />
           </Link>
 
           {/* Right */}
-          <div className="flex items-center justify-end gap-1 lg:gap-6 xl:gap-8">
-            <nav aria-label="Secondary" className="hidden items-center gap-6 lg:flex xl:gap-8">
+          <div className="flex items-center justify-end gap-1 lg:gap-2 xl:gap-5">
+            <nav aria-label="Secondary" className="hidden items-center gap-3 lg:flex xl:gap-6">
               {PRIMARY_RIGHT.map(desktopLink)}
             </nav>
             <div className="flex items-center gap-1">
+              <BasketLink/>
               <button
                 type="button"
+                ref={searchButtonRef}
                 aria-label={searchOpen ? "Close search" : "Search products"}
                 aria-expanded={searchOpen}
                 aria-controls="site-search"
@@ -165,21 +175,20 @@ export default function Nav({ seasonalLink = { href: "/collections#seasonal-edit
                 href={buildWhatsAppLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Order on WhatsApp"
-                className="flex h-11 w-11 items-center justify-center text-ink/80 transition-colors hover:text-ink xl:w-auto xl:gap-2 xl:border xl:border-ink/80 xl:px-4 xl:text-ink xl:hover:bg-ink xl:hover:text-cream"
+                aria-label="Enquire via WhatsApp"
+                className="hidden h-11 w-11 items-center justify-center sm:flex"
               >
                 <MessageCircle className="h-5 w-5 xl:h-4 xl:w-4" strokeWidth={1.5} aria-hidden="true" />
-                <span className="label hidden xl:inline">Order</span>
+
               </a>
             </div>
           </div>
         </div>
 
         {/* Search panel */}
-        <div
+        <dialog ref={search} onCancel={closeAll} aria-label="Search products"
           id="site-search"
-          hidden={!searchOpen}
-          className="absolute inset-x-0 top-full border-b border-ink/10 bg-cream shadow-[0_24px_48px_-24px_rgba(21,21,21,0.25)]"
+          className="fixed inset-x-0 top-0 m-0 w-full max-w-none text-ink backdrop:bg-ink/40 border-b border-ink/10 bg-cream shadow-[0_24px_48px_-24px_rgba(21,21,21,0.25)]"
         >
           <Form action="/products" className="shell flex items-center gap-4 py-6 sm:py-8" onSubmit={closeAll}>
             <label htmlFor="site-search-input" className="sr-only">
@@ -193,24 +202,23 @@ export default function Nav({ seasonalLink = { href: "/collections#seasonal-edit
               type="search"
               placeholder="Search blankets, bags, sweaters…"
               autoComplete="off"
-              className="min-w-0 flex-1 border-0 border-b border-ink/20 bg-transparent py-1 font-display text-2xl placeholder:text-ink/45 focus:border-ink focus:outline-none focus-visible:outline-none focus-visible:shadow-[0_1px_0_0_var(--color-ink)] sm:text-4xl"
+              className="min-w-0 flex-1 border-0 border-b border-ink/20 bg-transparent py-1 font-display text-2xl placeholder:text-ink/70 focus:border-ink focus:outline-none focus-visible:outline-none focus-visible:shadow-[0_1px_0_0_var(--color-ink)] sm:text-4xl"
             />
-            <button type="submit" className="label shrink-0 border-b border-ink pb-1 hover:text-gold-deep">
+            <button type="submit" className="label min-h-11 shrink-0 border-b border-ink pb-1 hover:text-gold-deep">
               Search
             </button>
+            <button type="button" onClick={closeAll} aria-label="Close search" className="grid size-11 shrink-0 place-items-center"><X aria-hidden/></button>
           </Form>
-        </div>
+        </dialog>
       </header>
 
       {/* Full-screen mobile menu */}
-      <div
+      <dialog ref={menu} onCancel={closeAll}
         id="mobile-menu"
         data-ga-location="mobile_menu"
-        role="dialog"
         aria-modal="true"
         aria-label="Menu"
-        hidden={!menuOpen}
-        className="fixed inset-0 z-[60] overflow-y-auto bg-ink text-cream lg:hidden"
+        className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto bg-ink text-cream"
       >
         <div className="shell flex min-h-full flex-col pb-10">
           <div className="flex h-[4.5rem] items-center justify-between">
@@ -274,7 +282,7 @@ export default function Nav({ seasonalLink = { href: "/collections#seasonal-edit
               className="flex min-h-12 items-center justify-center gap-3 bg-gold px-6 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-ink"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              Order on WhatsApp
+              Enquire via WhatsApp
             </a>
             <p className="label mt-6 text-center text-cream/60">
               <a href={PHONE_HREF} className="hover:text-cream">
@@ -287,7 +295,7 @@ export default function Nav({ seasonalLink = { href: "/collections#seasonal-edit
             </p>
           </div>
         </div>
-      </div>
+      </dialog>
     </>
   );
 }

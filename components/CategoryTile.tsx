@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/CappedImage";
 import { cld, IMG_SIZES } from "@/lib/cloudinary-url";
 import StitchDivider from "@/components/StitchDivider";
 
@@ -20,13 +20,11 @@ export default function CategoryTile({
     <Link href={`/products?category=${slug}`} aria-label={`Shop ${name}`} className="group block">
       <div className="relative aspect-square w-full overflow-hidden bg-ink/5">
         {imageUrl ? (
-          <Image
+          <Image limit={600}
             src={cld(imageUrl, "card")}
             alt=""
             fill
             sizes={IMG_SIZES.card}
-            placeholder="blur"
-            blurDataURL={cld(imageUrl, "blur")}
             className="object-cover transition-transform duration-[1200ms] ease-[var(--ease-editorial)] group-hover:scale-105"
           />
         ) : (

@@ -9,7 +9,7 @@ type Status = "idle" | "submitting" | "success" | "error";
 
 const LABEL = "label text-ink/75";
 const FIELD =
-  "mt-2 w-full border-0 border-b border-ink/30 bg-transparent px-0 py-3 font-sans text-base text-ink transition-colors placeholder:text-ink/40 hover:border-ink/60 focus:border-ink focus:outline-none focus-visible:outline-none focus-visible:shadow-[0_1px_0_0_var(--color-ink)]";
+  "mt-2 w-full border-0 border-b border-ink/30 bg-transparent px-0 py-3 font-sans text-base text-ink transition-colors placeholder:text-ink/70 hover:border-ink/60 focus:border-ink focus:outline-none focus-visible:outline-none focus-visible:shadow-[0_1px_0_0_var(--color-ink)]";
 
 export default function EnquiryForm() {
   const [status, setStatus] = useState<Status>("idle");

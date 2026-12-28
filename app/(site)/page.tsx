@@ -1,8 +1,8 @@
-import { getCategories, getProducts, getPublishedBlogPosts, getTestimonials } from "@/lib/queries";
+import { getCategories, getProducts, getPublishedBlogPosts } from "@/lib/queries";
 import { COLLECTIONS } from "@/lib/collections";
 import { collectionLead, toCardProduct } from "@/lib/catalogue";
 import type { Metadata } from "next";
-import { OrganizationJsonLd, WebSiteJsonLd } from "@/components/seo/JsonLd";
+import { LocalBusinessJsonLd, OrganizationJsonLd, WebSiteJsonLd } from "@/components/seo/JsonLd";
 import { pageMetadata } from "@/lib/seo";
 import { PORTFOLIO } from "@/lib/portfolio";
 import { SITE } from "@/lib/site";
@@ -18,7 +18,7 @@ import LessonsFeature from "@/components/home/LessonsFeature";
 import FounderFeature from "@/components/home/FounderFeature";
 import BespokeFeature from "@/components/home/BespokeFeature";
 import StudioGallery from "@/components/home/StudioGallery";
-import TestimonialsCarousel from "@/components/TestimonialsCarousel";
+import Testimonials from "@/components/Testimonials";
 import BlogCard from "@/components/BlogCard";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/Button";
@@ -29,7 +29,7 @@ export const metadata: Metadata = pageMetadata({
   title: `${SITE.name} | Handmade Crochet in South Africa`,
   absoluteTitle: true,
   description:
-    "Contemporary handmade crochet fashion, blankets, bags and gifts, made to order in South Africa by MelCrochet Gifted Hands. Order via WhatsApp.",
+    "Contemporary handmade crochet fashion, blankets, bags and gifts, made to order in South Africa by MelCrochet Gifted Hands. Enquire via WhatsApp.",
   path: "/",
 });
 
@@ -40,7 +40,6 @@ export default async function Home() {
   // (P1017). One catalogue query feeds every product-driven section.
   const categories = await getCategories();
   const products = await getProducts();
-  const testimonials = await getTestimonials();
   const posts = await getPublishedBlogPosts();
 
   const today = new Date();
@@ -88,6 +87,7 @@ export default async function Home() {
   return (
     <>
       <OrganizationJsonLd />
+      <LocalBusinessJsonLd />
       <WebSiteJsonLd />
 
       {christmas ? (
@@ -121,18 +121,7 @@ export default async function Home() {
       <LessonsFeature />
       <BespokeFeature image={campaign.id === "summer" ? PORTFOLIO.floralDress : campaign.hero} />
 
-      {testimonials.length > 0 && (
-        <section aria-labelledby="testimonials-title" className="bg-cream py-24 sm:py-32">
-          <div className="shell">
-            <h2 id="testimonials-title" className="label text-center text-gold-deep">
-              Kind Words
-            </h2>
-            <div className="mt-10">
-              <TestimonialsCarousel testimonials={testimonials} />
-            </div>
-          </div>
-        </section>
-      )}
+
 
       {posts.length > 0 && (
         <section aria-labelledby="journal-title" className="border-t border-ink/10 bg-cream py-24 sm:py-32">
@@ -158,6 +147,7 @@ export default async function Home() {
       )}
 
       <StudioGallery items={studio} />
+      <Testimonials/>
     </>
   );
 }

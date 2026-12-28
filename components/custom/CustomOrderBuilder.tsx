@@ -7,7 +7,7 @@ import { ANALYTICS_EVENTS, analyticsAttributes, trackEvent } from "@/lib/analyti
 
 const LABEL = "label text-ink/75";
 const FIELD =
-  "mt-2 w-full border-0 border-b border-ink/30 bg-transparent px-0 py-3 font-sans text-base text-ink transition-colors placeholder:text-ink/45 hover:border-ink/60 focus:border-ink focus:outline-none focus-visible:outline-none focus-visible:shadow-[0_1px_0_0_var(--color-ink)]";
+  "mt-2 w-full border-0 border-b border-ink/30 bg-transparent px-0 py-3 font-sans text-base text-ink transition-colors placeholder:text-ink/70 hover:border-ink/60 focus:border-ink focus:outline-none focus-visible:outline-none focus-visible:shadow-[0_1px_0_0_var(--color-ink)]";
 
 /**
  * Builds a structured custom-order request and hands it to WhatsApp — the
@@ -116,7 +116,7 @@ export default function CustomOrderBuilder({ pieces }: { pieces: string[] }) {
           </pre>
           <WhatsAppButton
             href={href}
-            label="Send on WhatsApp"
+            label="Request a custom piece"
             size="lg"
             className="mt-8 w-full"
             dataAttributes={analyticsAttributes(ANALYTICS_EVENTS.customOrderEnquiry, tracking)}

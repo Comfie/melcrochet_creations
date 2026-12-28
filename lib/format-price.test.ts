@@ -6,12 +6,16 @@ describe("formatPrice", () => {
     expect(formatPrice("FIXED", 550, "ZAR")).toBe("R550");
   });
 
-  it("does not insert thousands separators (matches existing product page formatting)", () => {
-    expect(formatPrice("FIXED", 1600, "ZAR")).toBe("R1600");
+  it("groups thousands with a non-breaking space", () => {
+    expect(formatPrice("FIXED", 1600, "ZAR")).toBe("R1\u00a0600");
   });
 
-  it("returns 'Quote on Request' for QUOTE price type regardless of price value", () => {
-    expect(formatPrice("QUOTE", null, "ZAR")).toBe("Quote on Request");
+  it("returns 'Price on request' for QUOTE price type without a starting price", () => {
+    expect(formatPrice("QUOTE", null, "ZAR")).toBe("Price on request");
+  });
+
+  it("labels a verified variable minimum", () => {
+    expect(formatPrice("QUOTE", 1200)).toBe("From R1\u00a0200");
   });
 
   it("uses the raw currency code as the symbol when currency is not ZAR", () => {
@@ -20,6 +24,6 @@ describe("formatPrice", () => {
 
   it("accepts a Prisma Decimal-like value (has toString/valueOf)", () => {
     const decimalLike = { valueOf: () => "1200", toString: () => "1200" };
-    expect(formatPrice("FIXED", decimalLike, "ZAR")).toBe("R1200");
+    expect(formatPrice("FIXED", decimalLike, "ZAR")).toBe("R1\u00a0200");
   });
 });

@@ -101,12 +101,31 @@ export function LessonsJsonLd({ lessons, image }: {
   );
 }
 
-/**
- * MelCrochet is a home-based maker that sells over WhatsApp with courier
- * delivery or collection by arrangement — there is no storefront, street
- * address or opening hours to publish, so this is an Organization rather
- * than a LocalBusiness.
- */
+// TODO(melcrochet): confirm any public address and coordinates before adding them.
+export function LocalBusinessJsonLd(){
+ return <JsonLdScript data={{
+ "@context":"https://schema.org","@type":"LocalBusiness","@id":ORGANIZATION_ID,
+ name:SITE.name,url:SITE.url,logo:LOGO_URL,image:SITE.url+"/opengraph-image.png",
+ email:SITE.email,telephone:"+"+SITE.whatsappNumber,
+ address:{"@type":"PostalAddress",addressLocality:SITE.locality,addressCountry:"ZA"},
+ openingHoursSpecification: [
+   {
+     "@type": "OpeningHoursSpecification",
+     dayOfWeek: SITE.hours.days.map(day => "https://schema.org/" + day),
+     opens: SITE.hours.opens,
+     closes: SITE.hours.closes,
+   },
+   {
+     "@type": "OpeningHoursSpecification",
+     dayOfWeek: ["https://schema.org/Sunday", "https://schema.org/PublicHolidays"],
+     opens: "00:00",
+     closes: "00:00",
+   },
+ ],
+ areaServed:[SITE.locality,"South Africa"]
+ }}/>;
+}
+
 export function OrganizationJsonLd() {
   return (
     <JsonLdScript

@@ -32,7 +32,7 @@ export default function SummerCollectionPage() {
       <section className="bg-brown py-16 text-cream sm:py-24">
         <div className="shell grid items-center gap-8 lg:grid-cols-2">
           <div><h2 className="text-section">Make it your own.</h2><p className="mt-5 max-w-xl leading-relaxed text-cream/80">Send the piece you love, your preferred colours and size, and when you need it. Melissa will confirm the design, price and lead time. These are examples of our work, with each request quoted individually.</p></div>
-          <div className="lg:justify-self-end"><ButtonLink href={buildWhatsAppLink("Hi MelCrochet! I'd like to enquire about a piece from your summer collection. Could you help me with colours, sizing and a quote?")} external variant="gold" size="lg">Plan your summer piece</ButtonLink></div>
+          <div className="lg:justify-self-end"><ButtonLink href={buildWhatsAppLink("Hi MelCrochet! I'd like to enquire about a piece from your summer collection. Could you help me with colours, sizing and a quote?")} external variant="gold" size="lg">Request a custom piece</ButtonLink></div>
         </div>
       </section>
     </>

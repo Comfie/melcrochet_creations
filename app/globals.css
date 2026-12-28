@@ -206,9 +206,15 @@
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important;
+  }
+  img:hover, [class*="group"]:hover img, [class*="hover:scale"]:hover, [class*="hover:translate"]:hover {
+    transform: none !important;
+    translate: none !important;
+    scale: none !important;
   }
 }
 
@@ -220,4 +226,37 @@
   line-height: 0.8;
   padding: 0.08em 0.12em 0 0;
   color: var(--color-brown);
+}
+
+.field {
+  display: block;
+  margin-top: .5rem;
+  width: 100%;
+  min-height: 44px;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  padding: .5rem;
+  border: 1px solid var(--color-brown);
+}
+
+.studio-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: .65rem 0;
+  background: transparent;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 45%, transparent);
+  font-weight: 400;
+  font-size: 1rem;
+  border-radius: 0;
+}
+.studio-input::placeholder {color: color-mix(in srgb, var(--color-ink) 66%, transparent)}
+.studio-input:focus {border-color: var(--color-ink)}
+
+/* These pages have their own WhatsApp actions beside the form fields. */
+@media (max-width: 639px) {
+  body:has(#enquiry-list, #request-lesson) [data-ga-location="floating_button"] {
+    display: none;
+  }
 }

@@ -22,6 +22,11 @@ export const SITE = {
   youtubeHandle: "@melcrochets-85",
   facebook: "https://www.facebook.com/profile.php?id=100064727240793",
   locality: "Johannesburg",
+  hours: {
+    days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    opens: "08:00",
+    closes: "17:00",
+  },
   /**
    * Google Search Console HTML-tag verification token (public — it is
    * published in every page's <head>). GOOGLE_SITE_VERIFICATION overrides it.
@@ -32,3 +37,9 @@ export const SITE = {
 
 /** Click-to-call link for the business number (the same number as WhatsApp). */
 export const PHONE_HREF = `tel:+${SITE.whatsappNumber}`;
+
+// TODO(melcrochet): supply real content after verification.
+export const DEPOSIT_LINK: string | null = null;
+export const GBP_URL: string | null = null;
+export const REVIEW_URL: string | null = null;
+export const PROPOSED_EMAIL = "hello@melcrochet.co.za";

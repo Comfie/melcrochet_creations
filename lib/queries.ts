@@ -1,7 +1,22 @@
+import { renamed, storedSlug } from "./product-slugs";
+import { startingPrice } from "./format-price";
+import type { Product } from "@prisma/client";
+
 import { unstable_cache } from "next/cache";
 import prisma from "@/lib/prisma";
 import type { CatalogueProduct } from "@/lib/catalogue";
 import { CATALOGUE_TAG } from "@/lib/revalidate";
+
+function storefront<T extends Product>(p: T) {
+  return {
+    ...p,
+    slug: renamed.get(p.slug) ?? p.slug,
+    name: p.name.trim().replace(/\s+/g, " "),
+    description: p.description?.trim().replace(/[ \t]+/g, " ") ?? p.description,
+    leadTime: p.leadTime?.replace(/(\d)days/, "$1 days") ?? null,
+    priceFrom: startingPrice(p.priceType, p.price),
+  };
+}
 
 export function getCategories() {
   return prisma.category.findMany({ orderBy: { sortOrder: "asc" } });
@@ -28,30 +43,30 @@ export function getProducts(options?: {
   search?: string;
 }) {
   const search = options?.search?.trim();
-  return prisma.product.findMany({
-    where: {
-      isActive: true,
-      ...(options?.categorySlug
-        ? { category: { slug: options.categorySlug } }
-        : options?.categorySlugs
-          ? { category: { slug: { in: [...options.categorySlugs] } } }
+  return prisma.product
+    .findMany({
+      where: {
+        isActive: true,
+        ...(options?.categorySlug
+          ? { category: { slug: options.categorySlug } }
+          : options?.categorySlugs
+            ? { category: { slug: { in: [...options.categorySlugs] } } }
+            : {}),
+        ...(options?.featured !== undefined ? { featured: options.featured } : {}),
+        ...(search
+          ? {
+              OR: [
+                { name: { contains: search, mode: "insensitive" as const } },
+                { description: { contains: search, mode: "insensitive" as const } },
+                { category: { name: { contains: search, mode: "insensitive" as const } } },
+              ],
+            }
           : {}),
-      ...(options?.featured !== undefined
-        ? { featured: options.featured }
-        : {}),
-      ...(search
-        ? {
-            OR: [
-              { name: { contains: search, mode: "insensitive" as const } },
-              { description: { contains: search, mode: "insensitive" as const } },
-              { category: { name: { contains: search, mode: "insensitive" as const } } },
-            ],
-          }
-        : {}),
-    },
-    include: { category: true },
-    orderBy: { sortOrder: "asc" },
-  });
+      },
+      include: { category: true },
+      orderBy: { sortOrder: "asc" },
+    })
+    .then((rows) => rows.map(storefront));
 }
 
 /**
@@ -65,7 +80,7 @@ export function getProducts(options?: {
 export const getCachedCategories = unstable_cache(
   async () => (await getCategories()).map(({ id, name, slug, blurb }) => ({ id, name, slug, blurb })),
   ["shop-categories"],
-  { revalidate: 60, tags: [CATALOGUE_TAG] }
+  { revalidate: 60, tags: [CATALOGUE_TAG] },
 );
 
 /** Active products in any of `categorySlugs` (all active products when null). */
@@ -76,6 +91,10 @@ export const getCachedProducts = unstable_cache(
       slug: p.slug,
       name: p.name,
       priceType: p.priceType,
+      createdAt: p.createdAt.toISOString(),
+      colours: p.colours,
+      sizes: p.sizes,
+      priceFrom: p.priceFrom,
       price: p.price === null ? null : p.price.toString(),
       currency: p.currency,
       imageUrl: p.imageUrl,
@@ -84,8 +103,8 @@ export const getCachedProducts = unstable_cache(
       featured: p.featured,
       category: { name: p.category.name, slug: p.category.slug },
     })),
-  ["shop-products"],
-  { revalidate: 60, tags: [CATALOGUE_TAG] }
+  ["shop-products-variants"],
+  { revalidate: 60, tags: [CATALOGUE_TAG] },
 );
 
 /**
@@ -95,7 +114,7 @@ export const getCachedProducts = unstable_cache(
 export async function getRelatedProducts(
   product: { id: string; categoryId: string },
   collectionCategorySlugs: readonly string[],
-  limit = 4
+  limit = 4,
 ) {
   const sameCategory = await prisma.product.findMany({
     where: { isActive: true, categoryId: product.categoryId, id: { not: product.id } },
@@ -104,7 +123,7 @@ export async function getRelatedProducts(
     take: limit,
   });
   if (sameCategory.length >= limit || collectionCategorySlugs.length === 0) {
-    return sameCategory;
+    return sameCategory.map(storefront);
   }
 
   const rest = await prisma.product.findMany({
@@ -117,14 +136,16 @@ export async function getRelatedProducts(
     orderBy: { sortOrder: "asc" },
     take: limit - sameCategory.length,
   });
-  return [...sameCategory, ...rest];
+  return [...sameCategory, ...rest].map(storefront);
 }
 
 export function getProductBySlug(slug: string) {
-  return prisma.product.findFirst({
-    where: { slug, isActive: true },
-    include: { category: true },
-  });
+  return prisma.product
+    .findFirst({
+      where: { slug: storedSlug(slug), isActive: true },
+      include: { category: true },
+    })
+    .then((p) => (p ? storefront(p) : null));
 }
 
 export function getTestimonials() {

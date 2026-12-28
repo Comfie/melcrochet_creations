@@ -1,4 +1,5 @@
-const WHATSAPP_NUMBER = "27670590600";
+import {SITE} from "./site";
+const WHATSAPP_NUMBER = SITE.whatsappNumber;
 const DEFAULT_MESSAGE =
   "Hi MelCrochet! I'd love to know more about your handmade creations.";
 

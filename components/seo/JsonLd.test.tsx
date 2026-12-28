@@ -4,6 +4,7 @@ import {
   BlogPostingJsonLd,
   BreadcrumbJsonLd,
   FaqJsonLd,
+  LocalBusinessJsonLd,
   OrganizationJsonLd,
   ProductJsonLd,
   WebSiteJsonLd,
@@ -14,6 +15,26 @@ function extractJson(html: string): Record<string, unknown> {
   if (!match) throw new Error("no <script> tag found in rendered output");
   return JSON.parse(match[1]) as Record<string, unknown>;
 }
+
+it("publishes Monday to Saturday hours and Sunday and holiday closures", () => {
+  const business = extractJson(renderToStaticMarkup(<LocalBusinessJsonLd />));
+  expect(business.openingHoursSpecification).toEqual([
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"].map(
+        day => "https://schema.org/" + day
+      ),
+      opens: "08:00",
+      closes: "17:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["https://schema.org/Sunday", "https://schema.org/PublicHolidays"],
+      opens: "00:00",
+      closes: "00:00",
+    },
+  ]);
+});
 
 describe("ProductJsonLd", () => {
   it("includes a made-to-order ZAR Offer for a FIXED price product", () => {

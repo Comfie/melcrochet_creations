@@ -10,7 +10,7 @@ afterEach(() => {
 });
 
 function decodedHref() {
-  const link = screen.getByRole("link", { name: /send on whatsapp/i });
+  const link = screen.getByRole("link", { name: /request a custom piece/i });
   return decodeURIComponent(link.getAttribute("href")!.split("?text=")[1]);
 }
 

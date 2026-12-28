@@ -1,3 +1,4 @@
+import Testimonials from "@/components/Testimonials";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
@@ -184,11 +185,12 @@ export default function AboutPage() {
               Explore the Collection
             </ButtonLink>
             <ButtonLink href="/custom-orders" variant="outline-light" size="lg">
-              Request a Custom Piece
+              Request a custom piece
             </ButtonLink>
           </div>
         </div>
       </section>
+      <Testimonials/>
     </>
   );
 }

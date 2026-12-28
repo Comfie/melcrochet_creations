@@ -8,7 +8,7 @@ import { buildWhatsAppLink } from "@/lib/whatsapp";
  * Keep this notice in step with the production site's data practices and
  * update PRIVACY_UPDATED when they change.
  */
-const PRIVACY_UPDATED = { iso: "2026-12-21", label: "21 December 2026" } as const;
+const PRIVACY_UPDATED = { iso: "2026-12-28", label: "28 December 2026" } as const;
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Notice",
@@ -56,6 +56,9 @@ const SECTIONS: Section[] = [
           , we receive your name and message, plus your email address and phone number if you
           choose to give them. We use these only to reply to you and to help with your order or
           question.
+        </p>
+        <p>
+          <strong>Enquiry list.</strong> Your selections, quantities and notes stay in this browser’s local storage until you remove them or clear site data. Opening WhatsApp passes your draft to WhatsApp. Avoid sensitive details on a shared device.
         </p>
         <p>
           <strong>WhatsApp orders and enquiries.</strong>{" "}

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/CappedImage";
 import { ButtonLink, TextLink } from "@/components/ui/Button";
 import { PORTFOLIO } from "@/lib/portfolio";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
@@ -8,21 +8,18 @@ const gifts = [
     title: "Crochet handbags",
     photo: PORTFOLIO.pinkBag,
     description: "A chunky little carryall for someone who loves pink. Ask about other colours.",
-    enquiry: "Enquire about handbags",
     piece: "a crochet handbag",
   },
   {
     title: "Colourful ruffle hats",
     photo: PORTFOLIO.ruffleHats,
     description: "A playful brim for sunny days, crocheted in their favourite colour.",
-    enquiry: "Enquire about hats",
     piece: "a crochet ruffle hat",
   },
   {
     title: "Custom crochet gifts",
     photo: PORTFOLIO.redCardigan,
     description: "Make it personal with a tie-front cardigan or a piece inspired by your own idea.",
-    enquiry: "Ask about a custom gift",
     piece: "a custom crochet gift",
   },
 ];
@@ -50,12 +47,12 @@ export function ChristmasHero() {
         </div>
         <div className="border border-[#e9c887]/45 p-2 sm:p-3">
           <div className="relative aspect-square overflow-hidden bg-[#51222b] lg:aspect-[4/5]">
-            <Image
+            <Image limit={960}
               src="/christmas-crochet-gift.webp"
               alt="Pink crochet handbag on a gold gift box with ribbon and Christmas bells"
               fill
               preload
-              quality={95}
+              quality={75}
               sizes="(max-width: 1023px) 100vw, (max-width: 1440px) 45vw, 620px"
               className="object-cover object-[center_55%]"
             />
@@ -79,26 +76,27 @@ export function ChristmasGifts() {
           </p>
         </div>
         <div className="mt-9 grid gap-x-6 gap-y-10 sm:mt-12 sm:grid-cols-3">
-          {gifts.map(({ title, photo, description, enquiry, piece }) => (
+          {gifts.map(({ title, photo, description, piece }) => (
             <article key={title}>
               <div className="relative aspect-[4/5] overflow-hidden bg-sand">
-                <Image
+                <Image limit={960}
                   src={photo.url}
                   alt={photo.alt}
                   fill
-                  quality={95}
+                  quality={75}
                   sizes="(max-width: 639px) 100vw, (max-width: 1440px) 33vw, 430px"
                   className="object-cover"
                 />
               </div>
               <h3 className="mt-5 font-display text-3xl">{title}</h3>
+              <p className="mt-3 text-sm font-semibold">Price on request</p><p className="text-sm text-ink/75">Size, yarn and design affect the price.</p>
               <p className="mt-2 max-w-xs text-sm leading-relaxed text-ink/75">{description}</p>
               <TextLink
                 href={buildWhatsAppLink(`Hi MelCrochet! I'm interested in ${piece} for Christmas. Could you let me know the price and turnaround time?`)}
                 external
                 className="mt-2 min-h-11 text-gold-deep"
               >
-                {enquiry}
+                Enquire via WhatsApp
               </TextLink>
             </article>
           ))}
@@ -110,7 +108,7 @@ export function ChristmasGifts() {
             external
             variant="outline"
           >
-            Check availability
+            Enquire via WhatsApp
           </ButtonLink>
         </div>
       </div>

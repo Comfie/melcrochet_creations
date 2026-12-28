@@ -36,7 +36,7 @@ export default function SiteError({
             rel="noopener noreferrer"
             className={buttonClasses("outline")}
           >
-            Message us on WhatsApp
+            Enquire via WhatsApp
           </a>
         </div>
       </div>

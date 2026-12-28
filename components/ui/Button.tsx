@@ -72,7 +72,7 @@ export function TextLink({
   className?: string;
   external?: boolean;
 }) {
-  const classes = `group/link inline-flex items-center gap-2 label ${className}`;
+  const classes = `group/link inline-flex min-h-11 items-center gap-2 label ${className}`;
   const inner = (
     <>
       <span className="link-draw">{children}</span>
@@ -84,6 +84,7 @@ export function TextLink({
       </span>
     </>
   );
+  if (href.startsWith("#")) return <a href={href} className={classes}>{inner}</a>;
   if (external) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>

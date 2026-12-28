@@ -47,7 +47,7 @@ export default function BespokeFeature({ image }: { image: { url: string; name: 
           <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-10">
             <ButtonLink href={buildWhatsAppLink(buildCustomOrderMessage())} external variant="gold" size="lg">
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              Request a Custom Piece
+              Request a custom piece
             </ButtonLink>
             <TextLink href="/custom-orders" className="text-cream">
               How custom orders work

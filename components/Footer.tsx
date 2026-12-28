@@ -3,13 +3,14 @@ import { ArrowUpRight } from "lucide-react";
 import Logo from "@/components/Logo";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { COLLECTIONS } from "@/lib/collections";
-import { PHONE_HREF, SITE } from "@/lib/site";
+import { GBP_URL, PHONE_HREF, SITE } from "@/lib/site";
 import { FacebookIcon, InstagramIcon, YouTubeIcon } from "@/components/SocialIcons";
 
 const CUSTOMER_LINKS = [
   { href: "/custom-orders", label: "Custom Orders" },
   { href: "/faq#delivery", label: "Delivery & Payment" },
   { href: "/faq#returns", label: "Care & Returns" },
+  { href: "/terms", label: "Terms & Deposits" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -43,7 +44,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-3 font-display text-2xl hover:text-gold"
             >
-              Start an order on WhatsApp
+              Enquire via WhatsApp
               <ArrowUpRight
                 className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 aria-hidden="true"
@@ -74,7 +75,7 @@ export default function Footer() {
           <ul className="mt-5 flex flex-col gap-3 font-sans text-sm text-cream/75">
             {COLLECTIONS.map((c) => (
               <li key={c.slug}>
-                <Link href={`/products?collection=${c.slug}`} className="hover:text-cream">
+                <Link href={`/collections/${c.slug}`} className="hover:text-cream">
                   {c.name}
                 </Link>
               </li>
@@ -162,6 +163,7 @@ export default function Footer() {
         <p>&copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
         <p>
           Handmade in South Africa &middot; Prices in ZAR &middot;{" "}
+          {GBP_URL&&<a href={GBP_URL}>Google Business Profile</a>}
           <Link href="/privacy" className="underline decoration-cream/30 underline-offset-4 hover:text-cream">
             Privacy Notice
           </Link>

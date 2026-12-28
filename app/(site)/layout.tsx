@@ -19,11 +19,11 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <WhatsAppButton
         href={buildWhatsAppLink()}
         variant="floating"
-        label="Chat with MelCrochet on WhatsApp"
+        label="Enquire via WhatsApp"
         dataAttributes={{ "data-ga-location": "floating_button" }}
       />
       <GoogleAnalyticsTag />
-      <Analytics />
+      {process.env.VERCEL && <Analytics />}
     </>
   );
 }

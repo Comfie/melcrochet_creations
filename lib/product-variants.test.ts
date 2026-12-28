@@ -10,6 +10,10 @@ describe("parseVariantList", () => {
     ]);
   });
 
+  it("keeps each catalogue choice once in its original order", () => {
+    expect(parseVariantList("Red, white, black, white, black")).toEqual(["Red", "white", "black"]);
+  });
+
   it("returns an empty array for null", () => {
     expect(parseVariantList(null)).toEqual([]);
   });

@@ -16,7 +16,7 @@ type WhatsAppButtonProps = {
 export default function WhatsAppButton({
   href,
   variant = "inline",
-  label = "Order via WhatsApp",
+  label = "Enquire via WhatsApp",
   tone = "ink",
   size = "md",
   className = "",

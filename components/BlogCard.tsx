@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/CappedImage";
 import ImagePlaceholder from "@/components/ImagePlaceholder";
 import { cld, IMG_SIZES } from "@/lib/cloudinary-url";
 import { formatDate } from "@/lib/format-date";
@@ -28,13 +28,11 @@ export default function BlogCard({
       <Link href={`/blog/${post.slug}`} className="block">
         <div className="relative aspect-[4/5] w-full overflow-hidden bg-sand">
           {post.coverImageUrl ? (
-            <Image
+            <Image limit={1200}
               src={cld(post.coverImageUrl, "detail")}
               alt={post.title}
               fill
               sizes={sizes}
-              placeholder="blur"
-              blurDataURL={cld(post.coverImageUrl, "blur")}
               className="object-cover transition-transform duration-[1200ms] ease-[var(--ease-editorial)] group-hover:scale-[1.04]"
             />
           ) : (

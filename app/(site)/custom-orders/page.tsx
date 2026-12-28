@@ -31,7 +31,7 @@ const PERSONALISE = [
 ];
 
 const PROCESS = [
-  { title: "Share your idea", body: "Message us on WhatsApp — use the request builder below to send the details in one go." },
+  { title: "Share your idea", body: "Enquire via WhatsApp — use the request builder below to send the details in one go." },
   { title: "We confirm the details", body: "We confirm feasibility, price and lead time before starting your order." },
   { title: "Secure your slot", body: "A 50% deposit begins the work; the balance is due before delivery or collection." },
   { title: "Made by hand, delivered", body: "Custom or larger pieces may take 1–2 weeks. Delivery by courier, or collection in Johannesburg." },
@@ -72,7 +72,7 @@ export default async function CustomOrdersPage() {
             <div className="enter mt-10" style={{ "--i": 3 } as React.CSSProperties}>
               <WhatsAppButton
                 href={buildWhatsAppLink(buildCustomOrderMessage())}
-                label="Request a Custom Piece"
+                label="Request a custom piece"
                 tone="gold"
                 size="lg"
                 dataAttributes={analyticsAttributes(ANALYTICS_EVENTS.customOrderEnquiry, {

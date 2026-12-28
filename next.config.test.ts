@@ -18,13 +18,22 @@ describe("next.config SEO settings", () => {
   });
 
   it("308-redirects duplicate hosts to the canonical domain in one hop", async () => {
-    const redirects = await nextConfig.redirects!();
+    const redirects = (await nextConfig.redirects!()).filter(r=>r.has);
     const hosts = redirects.map((r) => r.has?.[0]?.value);
     expect(hosts).toEqual(["www.melcrochet.co.za", "melcrochet-creations.vercel.app"]);
     for (const r of redirects) {
       expect(r.permanent).toBe(true);
       expect(r.destination).toBe("https://melcrochet.co.za/:path*");
     }
+  });
+
+  it("preserves public product links with permanent descriptive destinations", async () => {
+    const redirects = await nextConfig.redirects!();
+    expect(redirects).toEqual(expect.arrayContaining([
+      { source: "/products/kids-party-dress-2", destination: "/products/pearl-kids-party-dress", statusCode: 301 },
+      { source: "/products/scrunchie-2", destination: "/products/ruffled-crochet-scrunchie", statusCode: 301 },
+      { source: "/shop", destination: "/products", statusCode: 301 },
+    ]));
   });
 
   it("marks /admin and /api noindex", async () => {

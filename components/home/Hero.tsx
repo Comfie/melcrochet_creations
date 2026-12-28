@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/CappedImage";
 import { ButtonLink, TextLink } from "@/components/ui/Button";
 import type { SeasonalCampaign } from "@/lib/seasons";
 
@@ -13,14 +13,14 @@ export default function Hero({ campaign }: { campaign: SeasonalCampaign }) {
           <p className="mt-8 max-w-lg text-base leading-relaxed text-ink/75 sm:text-lg">{campaign.heroCopy}</p>
           <div className="mt-10 flex flex-wrap items-center gap-6">
             <ButtonLink href={campaign.href} size="lg" className="max-w-full text-center">{campaign.cta}</ButtonLink>
-            <TextLink href="/custom-orders">Create your own piece</TextLink>
+            <TextLink href="/custom-orders">Request a custom piece</TextLink>
           </div>
           <p className="mt-6 text-sm text-ink/65">Your colours. Your size. A price confirmed before we begin.</p>
         </div>
         <div className="relative lg:col-span-6 lg:pl-10">
-          <div className="relative aspect-[3/4] overflow-hidden bg-sand"><Image src={campaign.hero.url} alt={campaign.hero.alt} fill preload quality={95} sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" /></div>
+          <div className="relative aspect-[3/4] overflow-hidden bg-sand"><Image limit={960} src={campaign.hero.url} alt={campaign.hero.alt} fill preload quality={75} sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 64px), (max-width: 1439px) calc(50vw - 104px), 592px" className="object-cover" /></div>
           <div className="absolute -bottom-6 -left-4 hidden w-36 border-[8px] border-cream sm:block lg:w-44 xl:w-52">
-            <div className="relative aspect-[3/4] bg-sand"><Image src={campaign.inset.url} alt={campaign.inset.alt} fill quality={95} sizes="208px" className="object-contain" /></div>
+            <div className="relative aspect-[3/4] bg-sand"><Image limit={960} src={campaign.inset.url} alt={campaign.inset.alt} fill quality={75} sizes="208px" className="object-contain" /></div>
           </div>
           <p className="mt-4 text-right text-sm text-ink/65">{campaign.hero.name}</p>
         </div>

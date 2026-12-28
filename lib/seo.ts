@@ -90,7 +90,7 @@ export function pageMetadata({
 
 /** Cuts at a word boundary so descriptions never end mid-word. */
 export function truncateText(text: string, max: number = META_DESCRIPTION_MAX): string {
-  const clean = text.replace(/\s+/g, " ").trim();
+  const clean = text.replace(/[^\S\u00a0]+/g, " ").trim();
   if (clean.length <= max) return clean;
   const cut = clean.slice(0, max - 1);
   const lastSpace = cut.lastIndexOf(" ");

@@ -43,11 +43,11 @@ describe("ProductCard", () => {
     expect(html).toContain("R650");
   });
 
-  it("renders 'Quote on Request' for QUOTE products", () => {
+  it("renders 'Price on request' for QUOTE products", () => {
     const html = renderToStaticMarkup(
       <ProductCard product={{ ...baseProduct, priceType: "QUOTE", price: null }} />
     );
-    expect(html).toContain("Quote on Request");
+    expect(html).toContain("Price on request");
   });
 
   it("shows a made-to-order badge when leadTime is set", () => {
@@ -71,6 +71,9 @@ describe("ProductCard", () => {
     expect(html).toContain("<img");
     const srcSetMatch = html.match(/srcSet="([^"]+)"/);
     expect(srcSetMatch).not.toBeNull();
+    const widths = [...srcSetMatch![1].matchAll(/ (\d+)w/g)].map((match) => Number(match[1]));
+    expect(widths.length).toBeGreaterThan(0);
+    expect(Math.max(...widths)).toBeLessThanOrEqual(900);
     expect(decodeURIComponent(srcSetMatch![1])).toContain("f_auto,q_auto,c_fill,g_auto,ar_3:4,w_900");
   });
 

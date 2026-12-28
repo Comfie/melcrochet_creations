@@ -7,7 +7,7 @@ describe("product detail generateMetadata", () => {
     const metadata = await generateMetadata({
       params: Promise.resolve({ slug: "king-throw-blanket" }),
     });
-    expect(metadata.title).toBe("King Throw Blanket – Handmade Crochet, R1600");
+    expect(metadata.title).toBe("King Throw Blanket – Handmade Crochet, R1\u00a0600");
     expect(metadata.alternates).toEqual({ canonical: "/products/king-throw-blanket" });
     expect(metadata.openGraph).toMatchObject({
       url: "/products/king-throw-blanket",

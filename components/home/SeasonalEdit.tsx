@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/CappedImage";
 import { ButtonLink, TextLink } from "@/components/ui/Button";
 import type { SeasonalCampaign } from "@/lib/seasons";
 import { buildCustomOrderMessage, buildWhatsAppLink } from "@/lib/whatsapp";
@@ -15,12 +15,13 @@ export default function SeasonalEdit({ campaign, preview = false }: { campaign: 
         <div className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {pieces.map(({ id, photo, piece, gallery }) => (
             <article id={id} key={id} className="scroll-mt-28">
-              <a href={buildWhatsAppLink(buildCustomOrderMessage({ piece }))} target="_blank" rel="noopener noreferrer" className="group block" aria-label={`Enquire about a ${piece}`}>
-                <div className="relative aspect-[3/4] overflow-hidden bg-cream"><Image src={photo.url} alt={photo.alt} fill quality={95} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover" /></div>
+              <a href={buildWhatsAppLink(buildCustomOrderMessage({ piece }))} target="_blank" rel="noopener noreferrer" className="group block" aria-label={`Request a custom piece · ${piece}`}>
+                <div className="relative aspect-[3/4] overflow-hidden bg-cream"><Image limit={preview ? 600 : 960} fetchPriority="low" src={photo.url} alt={photo.alt} fill quality={75} sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 44px), (max-width: 1440px) calc(33vw - 38px), 426px" className="object-cover" /></div>
                 <h3 className="mt-5 font-display text-2xl">{photo.name}</h3>
+              <p className="mt-3 text-sm font-semibold">Price on request</p><p className="text-sm text-ink/75">Size, yarn and design affect the price.</p>
               </a>
               <p className="mt-2 text-sm text-ink/70">Made to order · Colours and size by arrangement</p>
-              <TextLink href={buildWhatsAppLink(buildCustomOrderMessage({ piece }))} external className="mt-5">Request your own</TextLink>
+              <TextLink href={buildWhatsAppLink(buildCustomOrderMessage({ piece }))} external className="mt-5">Request a custom piece</TextLink>
               {gallery && gallery.length > 0 && (preview && campaign.id === "summer" ? (
                 <div>
                   <TextLink href={`${campaign.href}#${id}`} className="mt-2 min-h-11">
@@ -34,7 +35,7 @@ export default function SeasonalEdit({ campaign, preview = false }: { campaign: 
                     {gallery.map((extra) => (
                       <a key={extra.url} href={extra.url} target="_blank" rel="noopener noreferrer" className="block">
                         <div className="relative aspect-[3/4] overflow-hidden bg-cream">
-                          <Image src={extra.url} alt={extra.alt} fill quality={95} sizes="(max-width: 639px) 50vw, (max-width: 1023px) 25vw, 17vw" className="object-contain" />
+                          <Image limit={600} src={extra.url} alt={extra.alt} fill quality={75} sizes="(max-width: 639px) 50vw, (max-width: 1023px) 25vw, 17vw" className="object-contain" />
                         </div>
                         <span className="mt-2 block text-xs text-ink/70">{extra.name}</span>
                       </a>

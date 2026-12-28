@@ -13,7 +13,7 @@ describe("sitemap", () => {
     expect(urls).toContain("https://melcrochet.co.za/custom-orders");
     expect(urls).toContain("https://melcrochet.co.za/summer-collection");
     expect(urls).toContain("https://melcrochet.co.za/privacy");
-    expect(urls).toContain("https://melcrochet.co.za/products?collection=home-living");
+    expect(urls).toContain("https://melcrochet.co.za/collections/home-living");
   });
 
   it("includes a URL for a known seeded product", async () => {

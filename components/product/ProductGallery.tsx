@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/CappedImage";
 import { ArrowLeft, ArrowRight, Expand, X } from "lucide-react";
 import { cld, IMG_SIZES } from "@/lib/cloudinary-url";
 import ImagePlaceholder from "@/components/ImagePlaceholder";
@@ -48,7 +48,7 @@ export function ProductGallery({ images }: { images: GalleryImage[] }) {
           aria-label={`View larger photo of ${active.alt}`}
           className="group relative block aspect-[3/4] w-full cursor-zoom-in overflow-hidden bg-sand"
         >
-          <Image
+          <Image limit={1200}
             key={active.url}
             src={cld(active.url, "detail")}
             alt={active.alt}
@@ -99,7 +99,7 @@ export function ProductGallery({ images }: { images: GalleryImage[] }) {
                   i === activeIndex ? "opacity-100 outline outline-1 outline-offset-2 outline-ink" : "opacity-60 hover:opacity-100"
                 }`}
               >
-                <Image
+                <Image limit={150}
                   src={cld(img.url, "thumb")}
                   alt=""
                   fill
@@ -121,7 +121,7 @@ export function ProductGallery({ images }: { images: GalleryImage[] }) {
         className="m-0 h-dvh max-h-none w-screen max-w-none bg-ink/95 p-0 backdrop:bg-ink/80"
       >
         <div className="flex h-full w-full items-center justify-center p-4 sm:p-12">
-          <Image
+          <Image limit={1200}
             src={cld(active.url, "detail")}
             alt={active.alt}
             width={1200}

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProductBySlug, getRelatedProducts } from "@/lib/queries";
 import { SITE } from "@/lib/site";
-import { formatPrice } from "@/lib/format-price";
+import { QUOTE_NOTE, formatPrice } from "@/lib/format-price";
 import { cld } from "@/lib/cloudinary-url";
 import { parseGallery } from "@/lib/product-gallery";
 import { parseVariantList } from "@/lib/product-variants";
@@ -60,7 +60,7 @@ export default async function ProductDetailPage({ params }: Props) {
   const productUrl = `${SITE.url}/products/${product.slug}`;
   const price =
     product.priceType === "FIXED" && product.price !== null ? Number(product.price) : null;
-  const displayPrice = formatPrice(product.priceType, product.price, product.currency);
+  const displayPrice = formatPrice(product.priceType, price, product.currency);
   const item = analyticsItem({
     slug: product.slug,
     name: product.name,
@@ -129,7 +129,7 @@ export default async function ProductDetailPage({ params }: Props) {
         items={[
           { name: "Home", path: "/" },
           { name: "Shop", path: "/products" },
-          ...(collection ? [{ name: collection.name, path: `/products?collection=${collection.slug}` }] : []),
+          ...(collection ? [{ name: collection.name, path: `/collections/${collection.slug}` }] : []),
           { name: product.category.name, path: `/products?category=${product.category.slug}` },
           { name: product.name, path: `/products/${product.slug}` },
         ]}
@@ -145,7 +145,7 @@ export default async function ProductDetailPage({ params }: Props) {
               <>
                 <li aria-hidden="true">/</li>
                 <li>
-                  <Link href={`/products?collection=${collection.slug}`} className="hover:text-ink">
+                  <Link href={`/collections/${collection.slug}`} className="hover:text-ink">
                     {collection.name}
                   </Link>
                 </li>
@@ -160,16 +160,17 @@ export default async function ProductDetailPage({ params }: Props) {
           </ol>
         </nav>
 
-        <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-7">
+        <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="min-w-0 lg:col-span-7">
             <ProductGallery images={galleryImages} />
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="min-w-0 [overflow-wrap:anywhere] lg:col-span-5">
             <div className="lg:sticky lg:top-28">
               <p className="label text-gold-deep">{product.category.name}</p>
               <h1 className="mt-4 text-display">{product.name}</h1>
               <p className="mt-5 font-sans text-xl font-semibold tabular-nums">{displayPrice}</p>
+              {product.priceType === "QUOTE" && <p className="mt-2 text-sm">{QUOTE_NOTE}</p>}
               <p className="mt-2 font-sans text-sm text-ink/70">
                 Handmade to order
                 {product.leadTime ? <> &middot; {product.leadTime}</> : null}
@@ -182,6 +183,7 @@ export default async function ProductDetailPage({ params }: Props) {
               </div>
 
               <OrderViaWhatsApp
+                standard={product.priceType==="FIXED"?{id:product.id,slug:product.slug}:undefined}
                 productName={product.name}
                 productUrl={productUrl}
                 analyticsParams={{ ...item, currency: "ZAR" }}
@@ -206,7 +208,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 You may <span className="italic">also like</span>
               </h2>
               {collection && (
-                <TextLink href={`/products?collection=${collection.slug}`} className="text-ink">
+                <TextLink href={`/collections/${collection.slug}`} className="text-ink">
                   Shop {collection.name}
                 </TextLink>
               )}
